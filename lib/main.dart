@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _openStage(QuizStage stage) async {
     if (_category == null) return;
-    final result = await Navigator.push>(
+    final rawResult = await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => StagePlayScreen(
@@ -72,10 +72,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
 
-    if (result != null && mounted) {
+    if (rawResult is Map && mounted) {
+      final result = Map<String, dynamic>.from(rawResult);
       setState(() {
-        _coins = result['coins'] ?? _coins;
-        _hearts = result['hearts'] ?? _hearts;
+        _coins = (result['coins'] as int?) ?? _coins;
+        _hearts = (result['hearts'] as int?) ?? _hearts;
         final completed = result['completed_stage'] as int?;
         if (completed != null && completed >= _unlockedStage) {
           _unlockedStage = completed + 1;
