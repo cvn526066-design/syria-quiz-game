@@ -56,15 +56,16 @@ class QuizStage {
 
   factory QuizStage.fromJson(Map<String, dynamic> json) {
     final rawQuestions = (json['questions'] as List<dynamic>? ?? [])
-        .whereType>()
-        .map(QuizQuestion.fromJson)
+        .where((e) => e is Map)
+        .map((e) => QuizQuestion.fromJson(Map<String, dynamic>.from(e as Map)))
         .toList();
 
     return QuizStage(
       stageNumber: (json['stage_number'] as int?) ??
           (json['stageNumber'] as int?) ??
           1,
-      stageTitle: (json['stage_title'] ?? json['stageTitle'] ?? 'مرحلة').toString(),
+      stageTitle:
+          (json['stage_title'] ?? json['stageTitle'] ?? 'مرحلة').toString(),
       rewardCoins: (json['reward_coins'] as int?) ??
           (json['rewardCoins'] as int?) ??
           50,
@@ -86,14 +87,15 @@ class QuizCategory {
 
   factory QuizCategory.fromJson(Map<String, dynamic> json) {
     final rawStages = (json['stages'] as List<dynamic>? ?? [])
-        .whereType>()
-        .map(QuizStage.fromJson)
+        .where((e) => e is Map)
+        .map((e) => QuizStage.fromJson(Map<String, dynamic>.from(e as Map)))
         .toList();
 
     return QuizCategory(
       categoryId: (json['category_id'] ?? json['categoryId'] ?? '').toString(),
       categoryTitle:
-          (json['category_title'] ?? json['categoryTitle'] ?? 'مسابقات').toString(),
+          (json['category_title'] ?? json['categoryTitle'] ?? 'مسابقات')
+              .toString(),
       stages: rawStages,
     );
   }
