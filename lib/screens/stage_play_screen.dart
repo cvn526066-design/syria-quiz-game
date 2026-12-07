@@ -1,5 +1,5 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:audioplayers/audioplayers.dart';
 import '../models/quiz_models.dart';
 
 class StagePlayScreen extends StatefulWidget {
@@ -21,141 +21,144 @@ class StagePlayScreen extends StatefulWidget {
 }
 
 class _StagePlayScreenState extends State<StagePlayScreen> {
-  int _questionIndex = 0;
+  final AudioPlayer _audioPlayer = AudioPlayer();
+
+  int _currentIndex = 0;
   late int _hearts;
   late int _coins;
-  int _score = 0;
-  late int _secondsLeft;
-  Timer? _timer;
   int? _selectedOption;
   bool _answered = false;
+  bool _isPlayingAudio = false;
+  bool _isLoadingAudio = false;
+  String? _audioError;
 
   @override
   void initState() {
     super.initState();
     _hearts = widget.initialHearts;
     _coins = widget.initialCoins;
-    _startQuestionTimer();
-  }
 
-  QuizQuestion get _currentQuestion => widget.stage.questions[_questionIndex];
-
-  void _startQuestionTimer() {
-    _timer?.cancel();
-    _secondsLeft = _currentQuestion.timeLimit;
-    _selectedOption = null;
-    _answered = false;
-
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    _audioPlayer.onPlayerStateChanged.listen((state) {
       if (!mounted) return;
-      if (_secondsLeft > 1) {
-        setState(() => _secondsLeft--);
-      } else {
-        timer.cancel();
-        _handleWrongOrTimeout();
-      }
+      setState(() {
+        _isPlayingAudio = state == PlayerState.playing;
+        if (state != PlayerState.playing) {
+          _isLoadingAudio = false;
+        }
+      });
+    });
+
+    _prepareAudioForCurrentQuestion();
+  }
+
+  QuizQuestion get _question => widget.stage.questions[_currentIndex];
+
+  Future<void> _prepareAudioForCurrentQuestion() async {
+    await _audioPlayer.stop();
+    if (!mounted) return;
+    setState(() {
+      _isPlayingAudio = false;
+      _isLoadingAudio = false;
+      _audioError = null;
     });
   }
 
-  void _handleWrongOrTimeout() {
-    if (_answered) return;
-    _timer?.cancel();
+  Future<void> _toggleAudio() async {
+    final sourcePath = _question.audioUrl;
+    if (sourcePath == null || sourcePath.isEmpty) {
+      setState(() {
+        _audioError = 'لا يوجد ملف أو رابط صوتي مرفق بهذا السؤال حالياً';
+      });
+      return;
+    }
+
+    if (_isPlayingAudio) {
+      await _audioPlayer.pause();
+      return;
+    }
+
     setState(() {
-      _answered = true;
-      _hearts = (_hearts > 0) ? _hearts - 1 : 0;
+      _isLoadingAudio = true;
+      _audioError = null;
     });
+
+    try {
+      if (sourcePath.startsWith('http://') || sourcePath.startsWith('https://')) {
+        await _audioPlayer.play(UrlSource(sourcePath));
+      } else {
+        final cleanedAsset = sourcePath.startsWith('assets/')
+            ? sourcePath.replaceFirst('assets/', '')
+            : sourcePath;
+        await _audioPlayer.play(AssetSource(cleanedAsset));
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isLoadingAudio = false;
+        _isPlayingAudio = false;
+        _audioError = 'تعذر تشغيل المقطع الصوتي. تأكد من صحة الرابط أو الملف.';
+      });
+    }
   }
 
   void _selectOption(int index) {
-    if (_answered) return;
-    _timer?.cancel();
-    final isCorrect = index == _currentQuestion.correctIndex;
+    if (_answered || _hearts <= 0) return;
+    final isCorrect = index == _question.correctIndex;
+
     setState(() {
       _selectedOption = index;
       _answered = true;
       if (isCorrect) {
-        _score += 10;
+        _coins += 10;
       } else {
-        _hearts = (_hearts > 0) ? _hearts - 1 : 0;
+        _hearts = (_hearts - 1).clamp(0, 99);
       }
     });
   }
 
-  void _nextStep() {
+  Future<void> _nextQuestion() async {
+    await _audioPlayer.stop();
     if (_hearts <= 0) {
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => AlertDialog(
-          title: const Text('خلصت القلوب'),
-          content: Text('رصيدك الحالي: $_coins كوينز'),
-          actions: [
-            if (_coins >= 500)
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  setState(() {
-                    _coins -= 500;
-                    _hearts = 1;
-                    _answered = false;
-                  });
-                  _startQuestionTimer();
-                },
-                child: const Text('شراء قلب مقابل 500 كوينز'),
-              ),
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                Navigator.pop(context, {'coins': _coins, 'hearts': _hearts});
-              },
-              child: const Text('الرئيسية'),
-            ),
-          ],
-        ),
-      );
+      if (!mounted) return;
+      Navigator.pop(context, {
+        'coins': _coins,
+        'hearts': _hearts,
+      });
       return;
     }
 
-    if (_questionIndex + 1 < widget.stage.questions.length) {
-      setState(() => _questionIndex++);
-      _startQuestionTimer();
+    if (_currentIndex + 1 < widget.stage.questions.length) {
+      setState(() {
+        _currentIndex += 1;
+        _selectedOption = null;
+        _answered = false;
+        _audioError = null;
+      });
     } else {
-      _coins += widget.stage.rewardCoins;
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => AlertDialog(
-          title: const Text('برافو! أنهيت المرحلة'),
-          content: Text(
-            'نقاط المرحلة: $_score\nمكافأة المرحلة: +${widget.stage.rewardCoins} كوينز',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                Navigator.pop(context, {
-                  'coins': _coins,
-                  'hearts': _hearts,
-                  'completed_stage': widget.stage.stageNumber,
-                });
-              },
-              child: const Text('العودة للمراحل'),
-            ),
-          ],
-        ),
-      );
+      final totalCoins = _coins + widget.stage.rewardCoins;
+      if (!mounted) return;
+      Navigator.pop(context, {
+        'coins': totalCoins,
+        'hearts': _hearts,
+        'completed_stage': widget.stage.stageNumber,
+      });
     }
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _audioPlayer.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final q = _currentQuestion;
+    final q = _question;
+    final total = widget.stage.questions.length;
+    final progress = total == 0 ? 0.0 : (_currentIndex + 1) / total;
+    final isAudioQuestion =
+        q.type.toLowerCase().contains('audio') || q.audioUrl != null;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -163,12 +166,23 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
         appBar: AppBar(
           backgroundColor: const Color(0xFF1E6B4B),
           foregroundColor: Colors.white,
-          title: Text('${widget.categoryTitle} - ${widget.stage.stageTitle}'),
+          title: Text(
+            widget.stage.stageTitle,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           actions: [
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Text('♥ $_hearts  |  🪙 $_coins'),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
+                children: [
+                  const Icon(Icons.favorite, color: Colors.redAccent, size: 18),
+                  const SizedBox(width: 4),
+                  Text('$_hearts', style: const TextStyle(fontWeight: FontWeight.bold)),
+                  const SizedBox(width: 10),
+                  const Icon(Icons.monetization_on, color: Color(0xFFE7A922), size: 18),
+                  const SizedBox(width: 4),
+                  Text('$_coins', style: const TextStyle(fontWeight: FontWeight.bold)),
+                ],
               ),
             ),
           ],
@@ -176,85 +190,222 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'سؤال ${_questionIndex + 1} من ${widget.stage.questions.length}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'السؤال ${_currentIndex + 1} من $total',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  Text(
+                    widget.categoryTitle,
+                    style: const TextStyle(color: Color(0xFF1E6B4B)),
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
-              Chip(label: Text(q.badge)),
-              const SizedBox(height: 12),
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: const Color(0xFFE7A922),
-                child: Text(
-                  '$_secondsLeft',
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E6B4B),
-                  ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 8,
+                  backgroundColor: Colors.grey.shade300,
+                  valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF1E6B4B)),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 18),
               Container(
-                width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFB7DEC9)),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: const Color(0xFFB7DEC9), width: 1.5),
                 ),
-                child: Text(
-                  q.prompt,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      q.prompt,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        height: 1.4,
+                      ),
+                    ),
+                    if (isAudioQuestion) ...[
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF2F9F5),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: const Color(0xFF1E6B4B).withOpacity(0.3)),
+                        ),
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFF1E6B4B),
+                                    foregroundColor: Colors.white,
+                                  ),
+                                  onPressed: _isLoadingAudio ? null : _toggleAudio,
+                                  icon: _isLoadingAudio
+                                      ? const SizedBox(
+                                          width: 16,
+                                          height: 16,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : Icon(
+                                          _isPlayingAudio
+                                              ? Icons.pause_rounded
+                                              : Icons.volume_up_rounded,
+                                        ),
+                                  label: Text(
+                                    _isLoadingAudio
+                                        ? 'جاري التحميل...'
+                                        : _isPlayingAudio
+                                            ? 'إيقاف مؤقت'
+                                            : 'استمع للمقطع',
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    _isPlayingAudio
+                                        ? 'المقطع قيد التشغيل الآن...'
+                                        : 'اضغط للاستماع إلى المقطع الصوتي',
+                                    style: const TextStyle(fontSize: 13),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            if (_audioError != null) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                _audioError!,
+                                style: const TextStyle(
+                                  color: Colors.redAccent,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
               const SizedBox(height: 16),
-              ...List.generate(q.options.length, (i) {
-                Color? bg;
-                if (_answered) {
-                  if (i == q.correctIndex) {
-                    bg = Colors.green.shade100;
-                  } else if (i == _selectedOption) {
-                    bg = Colors.red.shade100;
-                  }
-                }
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: bg ?? Colors.white,
-                        foregroundColor: Colors.black87,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(24),
-                          side: const BorderSide(color: Color(0xFFB7DEC9)),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: q.options.length,
+                  itemBuilder: (context, idx) {
+                    final isSelected = _selectedOption == idx;
+                    final isCorrect = idx == q.correctIndex;
+
+                    Color borderColor = Colors.grey.shade300;
+                    Color bgColor = Colors.white;
+
+                    if (_answered) {
+                      if (isCorrect) {
+                        borderColor = Colors.green;
+                        bgColor = const Color(0xFFE8F7EE);
+                      } else if (isSelected) {
+                        borderColor = Colors.redAccent;
+                        bgColor = const Color(0xFFFDECEC);
+                      }
+                    } else if (isSelected) {
+                      borderColor = const Color(0xFF1E6B4B);
+                    }
+
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: _answered ? null : () => _selectOption(idx),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          decoration: BoxDecoration(
+                            color: bgColor,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: borderColor, width: 1.5),
+                          ),
+                          child: Row(
+                            children: [
+                              CircleAvatar(
+                                radius: 14,
+                                backgroundColor: const Color(0xFF1E6B4B).withOpacity(0.12),
+                                child: Text(
+                                  '${idx + 1}',
+                                  style: const TextStyle(
+                                    color: Color(0xFF1E6B4B),
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  q.options[idx],
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              if (_answered && isCorrect)
+                                const Icon(Icons.check_circle, color: Colors.green),
+                              if (_answered && isSelected && !isCorrect)
+                                const Icon(Icons.cancel, color: Colors.redAccent),
+                            ],
+                          ),
                         ),
                       ),
-                      onPressed: () => _selectOption(i),
-                      child: Text(q.options[i], style: const TextStyle(fontSize: 16)),
+                    );
+                  },
+                ),
+              ),
+              if (_answered) ...[
+                if (q.explanation != null && q.explanation!.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text(
+                      q.explanation!,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Color(0xFF3A4A42),
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
-                );
-              }),
-              const Spacer(),
-              if (_answered)
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1E6B4B),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF1E6B4B),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    onPressed: _nextStep,
-                    child: Text(_hearts <= 0 ? 'متابعة' : 'السؤال التالي'),
+                  ),
+                  onPressed: _nextQuestion,
+                  child: Text(
+                    _hearts <= 0
+                        ? 'إنهاء الجولة'
+                        : (_currentIndex + 1 < total ? 'السؤال التالي' : 'إنهاء المرحلة'),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
+              ],
             ],
           ),
         ),
@@ -262,4 +413,3 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
     );
   }
 }
-
