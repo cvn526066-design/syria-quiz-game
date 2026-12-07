@@ -1,27 +1,42 @@
-class QuizCategory {
-  final String categoryId;
-  final String categoryTitle;
-  final int totalStages;
-  final int questionsPerStage;
-  final List<QuizStage> stages;
+class QuizQuestion {
+  final String id;
+  final String type;
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+  final String? audioUrl;
+  final String? explanation;
 
-  QuizCategory({
-    required this.categoryId,
-    required this.categoryTitle,
-    required this.totalStages,
-    required this.questionsPerStage,
-    required this.stages,
+  QuizQuestion({
+    required this.id,
+    required this.type,
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+    this.audioUrl,
+    this.explanation,
   });
 
-  factory QuizCategory.fromJson(Map<String, dynamic> json) {
-    return QuizCategory(
-      categoryId: json['category_id'] ?? '',
-      categoryTitle: json['category_title'] ?? '',
-      totalStages: json['total_stages'] ?? 50,
-      questionsPerStage: json['questions_per_stage'] ?? 10,
-      stages: ((json['stages'] as List?) ?? [])
-          .map((e) => QuizStage.fromJson(e as Map<String, dynamic>))
-          .toList(),
+  factory QuizQuestion.fromJson(Map<String, dynamic> json) {
+    final rawOptions = (json['options'] as List<dynamic>? ?? [])
+        .map((e) => e.toString())
+        .toList();
+
+    final parsedAudio = (json['audio_url'] ?? json['audioUrl'] ?? json['audio'])
+        ?.toString();
+
+    return QuizQuestion(
+      id: (json['id'] ?? '').toString(),
+      type: (json['type'] ?? 'text').toString(),
+      prompt: (json['prompt'] ?? json['question'] ?? '').toString(),
+      options: rawOptions,
+      correctIndex: (json['correct_index'] as int?) ??
+          (json['correctIndex'] as int?) ??
+          0,
+      audioUrl: (parsedAudio != null && parsedAudio.trim().isNotEmpty)
+          ? parsedAudio.trim()
+          : null,
+      explanation: json['explanation']?.toString(),
     );
   }
 }
@@ -40,48 +55,46 @@ class QuizStage {
   });
 
   factory QuizStage.fromJson(Map<String, dynamic> json) {
+    final rawQuestions = (json['questions'] as List<dynamic>? ?? [])
+        .whereType>()
+        .map(QuizQuestion.fromJson)
+        .toList();
+
     return QuizStage(
-      stageNumber: json['stage_number'] ?? 1,
-      stageTitle: json['stage_title'] ?? '',
-      rewardCoins: json['reward_coins'] ?? 50,
-      questions: ((json['questions'] as List?) ?? [])
-          .map((e) => QuizQuestion.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      stageNumber: (json['stage_number'] as int?) ??
+          (json['stageNumber'] as int?) ??
+          1,
+      stageTitle: (json['stage_title'] ?? json['stageTitle'] ?? 'مرحلة').toString(),
+      rewardCoins: (json['reward_coins'] as int?) ??
+          (json['rewardCoins'] as int?) ??
+          50,
+      questions: rawQuestions,
     );
   }
 }
 
-class QuizQuestion {
-  final String id;
-  final String type;
-  final String badge;
-  final String prompt;
-  final String? mediaUrl;
-  final List<String> options;
-  final int correctIndex;
-  final int timeLimit;
+class QuizCategory {
+  final String categoryId;
+  final String categoryTitle;
+  final List<QuizStage> stages;
 
-  QuizQuestion({
-    required this.id,
-    required this.type,
-    required this.badge,
-    required this.prompt,
-    this.mediaUrl,
-    required this.options,
-    required this.correctIndex,
-    required this.timeLimit,
+  QuizCategory({
+    required this.categoryId,
+    required this.categoryTitle,
+    required this.stages,
   });
 
-  factory QuizQuestion.fromJson(Map<String, dynamic> json) {
-    return QuizQuestion(
-      id: json['id'] ?? '',
-      type: json['type'] ?? 'mcq',
-      badge: json['badge'] ?? 'سؤال وجواب',
-      prompt: json['prompt'] ?? '',
-      mediaUrl: json['media_url'],
-      options: List<String>.from(json['options'] ?? const []),
-      correctIndex: json['correct_index'] ?? 0,
-      timeLimit: json['time_limit'] ?? 10,
+  factory QuizCategory.fromJson(Map<String, dynamic> json) {
+    final rawStages = (json['stages'] as List<dynamic>? ?? [])
+        .whereType>()
+        .map(QuizStage.fromJson)
+        .toList();
+
+    return QuizCategory(
+      categoryId: (json['category_id'] ?? json['categoryId'] ?? '').toString(),
+      categoryTitle:
+          (json['category_title'] ?? json['categoryTitle'] ?? 'مسابقات').toString(),
+      stages: rawStages,
     );
   }
 }
