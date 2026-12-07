@@ -1,0 +1,117 @@
+{
+  "category_id": "syrian_series",
+  "category_title": "مسلسلات سورية",
+  "total_stages": 50,
+  "questions_per_stage": 10,
+  "stages": [
+    {
+      "stage_number": 1,
+      "stage_title": "المرحلة 1: البداية الشامية",
+      "reward_coins": 50,
+      "questions": [
+        {
+          "id": "ser_s1_q1",
+          "type": "mcq",
+          "badge": "سؤال وجواب",
+          "prompt": "(ماذا؟) بلهجة أهل دير الزور",
+          "media_url": null,
+          "options": ["كيف", "ليش", "شكون", "واي"],
+          "correct_index": 2,
+          "time_limit": 10
+        },
+        {
+          "id": "ser_s1_q2",
+          "type": "who_said_it",
+          "badge": "مين قالها؟",
+          "prompt": "«الحياة مضرة بالصحة»",
+          "media_url": null,
+          "options": ["المقدم أنور", "المقدم عصام", "المقدم رؤوف", "أبو النار"],
+          "correct_index": 0,
+          "time_limit": 10
+        },
+        {
+          "id": "ser_s1_q3",
+          "type": "complete_proverb",
+          "badge": "أكمل المثل!",
+          "prompt": "يللي بيجرب المجرّب بيكون عقلو ...",
+          "media_url": null,
+          "options": ["مخرّب", "مخدّر", "مخبّص", "مجرّب"],
+          "correct_index": 0,
+          "time_limit": 10
+        },
+        {
+          "id": "ser_s1_q4",
+          "type": "listen_choose",
+          "badge": "اسمع واختر",
+          "prompt": "شو اسم المسلسل لسمعتو؟",
+          "media_url": null,
+          "max_replays": 2,
+          "options": ["خاتون", "أبناء القهر", "الندم", "الهشيم"],
+          "correct_index": 2,
+          "time_limit": 12
+        },
+        {
+          "id": "ser_s1_q5",
+          "type": "mcq",
+          "badge": "سؤال وجواب",
+          "prompt": "في أي حارة تدور أحداث مسلسل باب الحارة الأساسية؟",
+          "media_url": null,
+          "options": ["حارة الضبع", "حارة القنوات", "حارة الشاغور", "حارة الميدان"],
+          "correct_index": 0,
+          "time_limit": 10
+        },
+        {
+          "id": "ser_s1_q6",
+          "type": "who_said_it",
+          "badge": "مين قالها؟",
+          "prompt": "«الرجولة مو بالصوت العالي، الرجولة بالمواقف»",
+          "media_url": null,
+          "options": ["أبو عصام", "الإدعشري", "معتز", "أبو جودت"],
+          "correct_index": 0,
+          "time_limit": 10
+        },
+        {
+          "id": "ser_s1_q7",
+          "type": "complete_proverb",
+          "badge": "أكمل المثل!",
+          "prompt": "مدّ رجليك على قد ...",
+          "media_url": null,
+          "options": ["لحافك", "بابك", "حارتك", "حلمك"],
+          "correct_index": 0,
+          "time_limit": 10
+        },
+        {
+          "id": "ser_s1_q8",
+          "type": "listen_choose",
+          "badge": "اسمع واختر",
+          "prompt": "أي شخصية تكلّمت في هذا المقطع الصوتي؟",
+          "media_url": null,
+          "max_replays": 2,
+          "options": ["فوزية", "أم عصام", "خيرية", "سعاد"],
+          "correct_index": 1,
+          "time_limit": 12
+        },
+        {
+          "id": "ser_s1_q9",
+          "type": "mcq",
+          "badge": "سؤال وجواب",
+          "prompt": "ما اسم المقهى الشعبي الشهير في الدراما الشامية؟",
+          "media_url": null,
+          "options": ["قهوة النوفرة", "قهوة الروضة", "قهوة الحجاز", "قهوة القصر"],
+          "correct_index": 0,
+          "time_limit": 10
+        },
+        {
+          "id": "ser_s1_q10",
+          "type": "mcq",
+          "badge": "سؤال وجواب",
+          "prompt": "كم عدد الأسئلة في المرحلة الواحدة حسب نظام لعبنا؟",
+          "media_url": null,
+          "options": ["5 أسئلة", "8 أسئلة", "10 أسئلة", "12 سؤالاً"],
+          "correct_index": 2,
+          "time_limit": 10
+        }
+      ]
+    }
+  ]
+}
