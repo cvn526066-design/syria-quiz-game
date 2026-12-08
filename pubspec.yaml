@@ -11,7 +11,7 @@ dependencies:
   fonts:
     - family: Cairo
       fonts:
-        - asset: assets/fonts/cairo.ttf
+        - asset: assets/cairo.ttf
     sdk: flutter
   audioplayers: ^6.1.0
 
