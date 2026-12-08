@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'models/quiz_models.dart';
-import 'screens/stage_play_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/stages_screen.dart';
 
 void main() {
   runApp(const SyriaQuizApp());
@@ -25,37 +26,43 @@ class SyriaQuizApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFFBF5E8),
         useMaterial3: true,
       ),
-      home: const HomeScreen(),
+      home: const RootFlowScreen(),
     );
   }
 }
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class RootFlowScreen extends StatefulWidget {
+  const RootFlowScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<RootFlowScreen> createState() => _RootFlowScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  QuizCategory? _category;
+class _RootFlowScreenState extends State<RootFlowScreen> {
+  List<QuizCategory> _categories = [];
+  String _playerName = 'لاعب';
+  bool _loggedIn = false;
   int _coins = 500;
   int _hearts = 3;
-  int _unlockedStage = 1;
+  final Map<String, int> _unlockedByCategory = {};
   bool _loading = true;
 
   @override
   void initState() {
     super.initState();
-    _loadCategory();
+    _loadQuizzes();
   }
 
-  Future<void> _loadCategory() async {
+  Future<void> _loadQuizzes() async {
     try {
-      final raw = await rootBundle.loadString('assets/data/syrian_series.json');
+      final raw = await rootBundle.loadString('assets/data/all_quizzes.json');
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final bundle = QuizDataBundle.fromJson(decoded);
       setState(() {
-        _category = QuizCategory.fromJson(decoded);
+        _categories = bundle.categories;
+        for (final c in _categories) {
+          _unlockedByCategory.putIfAbsent(c.categoryId, () => 1);
+        }
         _loading = false;
       });
     } catch (e) {
@@ -77,42 +84,31 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Future<void> _openStage(QuizStage stage) async {
-    if (_category == null) return;
-    if (_hearts <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('القلوب 0! عبّئ القلوب أولاً للبدء')),
-      );
-      return;
-    }
-
-    final rawResult = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => StagePlayScreen(
-          categoryTitle: _category!.categoryTitle,
-          stage: stage,
-          initialHearts: _hearts,
-          initialCoins: _coins,
-        ),
-      ),
-    );
-
-    if (rawResult is Map && mounted) {
-      final result = Map<String, dynamic>.from(rawResult);
-      setState(() {
-        _coins = (result['coins'] as int?) ?? _coins;
-        _hearts = (result['hearts'] as int?) ?? _hearts;
-        final completed = result['completed_stage'] as int?;
-        if (completed != null && completed >= _unlockedStage) {
-          _unlockedStage = completed + 1;
-        }
-      });
+  IconData _iconForCategory(String id) {
+    switch (id) {
+      case 'syrian_series':
+        return Icons.tv_rounded;
+      case 'religious':
+        return Icons.mosque_rounded;
+      case 'sports':
+        return Icons.sports_soccer_rounded;
+      case 'syrian_history':
+        return Icons.account_balance_rounded;
+      default:
+        return Icons.quiz_rounded;
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!_loggedIn) {
+      return LoginScreen(
+        initialName: _playerName,
+        onNameSaved: (name) => setState(() => _playerName = name),
+        onContinue: () => setState(() => _loggedIn = true),
+      );
+    }
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -120,14 +116,18 @@ class _HomeScreenState extends State<HomeScreen> {
         appBar: AppBar(
           backgroundColor: const Color(0xFF1E6B4B),
           foregroundColor: Colors.white,
-          elevation: 0,
           title: Text(
-            _category?.categoryTitle ?? 'مسابقات سوريا',
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            'أهلاً $_playerName',
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
           ),
           actions: [
+            IconButton(
+              tooltip: 'تغيير الاسم',
+              icon: const Icon(Icons.person),
+              onPressed: () => setState(() => _loggedIn = false),
+            ),
             Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.15),
@@ -149,8 +149,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         body: _loading
             ? const Center(child: CircularProgressIndicator())
-            : _category == null
-                ? const Center(child: Text('تعذر تحميل ملف الأسئلة'))
+            : _categories.isEmpty
+                ? const Center(child: Text('تعذر تحميل بنك الأسئلة'))
                 : Column(
                     children: [
                       if (_hearts < 3)
@@ -167,7 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const Text(
-                                'قلوبك ناقصة! عبّئها لتلعب براحة',
+                                'قلوبك ناقصة! عبّئها لتلعب',
                                 style: TextStyle(fontWeight: FontWeight.w600),
                               ),
                               ElevatedButton(
@@ -182,68 +182,93 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       Expanded(
-                        child: ListView.builder(
+                        child: GridView.builder(
                           padding: const EdgeInsets.all(16),
-                          itemCount: _category!.stages.length,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisSpacing: 14,
+                            crossAxisSpacing: 14,
+                            childAspectRatio: 0.95,
+                          ),
+                          itemCount: _categories.length,
                           itemBuilder: (context, index) {
-                            final stage = _category!.stages[index];
-                            final isUnlocked = stage.stageNumber <= _unlockedStage;
-                            return Container(
-                              margin: const EdgeInsets.only(bottom: 14),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(
-                                  color: isUnlocked
-                                      ? const Color(0xFFB7DEC9)
-                                      : Colors.grey.shade300,
-                                  width: 1.5,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.04),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 3),
+                            final cat = _categories[index];
+                            return InkWell(
+                              borderRadius: BorderRadius.circular(18),
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => StagesScreen(
+                                      category: cat,
+                                      hearts: _hearts,
+                                      coins: _coins,
+                                      unlockedStage:
+                                          _unlockedByCategory[cat.categoryId] ?? 1,
+                                      onStageFinished: (result) {
+                                        setState(() {
+                                          _coins = (result['coins'] as int?) ?? _coins;
+                                          _hearts =
+                                              (result['hearts'] as int?) ?? _hearts;
+                                          final done =
+                                              result['completed_stage'] as int?;
+                                          final currentUnlocked =
+                                              _unlockedByCategory[cat.categoryId] ?? 1;
+                                          if (done != null &&
+                                              done >= currentUnlocked &&
+                                              done < cat.stages.length) {
+                                            _unlockedByCategory[cat.categoryId] =
+                                                done + 1;
+                                          }
+                                        });
+                                      },
+                                    ),
                                   ),
-                                ],
-                              ),
-                              child: ListTile(
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 10,
-                                ),
-                                leading: CircleAvatar(
-                                  radius: 24,
-                                  backgroundColor: isUnlocked
-                                      ? const Color(0xFF1E6B4B)
-                                      : Colors.grey.shade300,
-                                  child: Icon(
-                                    isUnlocked ? Icons.play_arrow_rounded : Icons.lock,
-                                    color: Colors.white,
-                                    size: 28,
-                                  ),
-                                ),
-                                title: Text(
-                                  stage.stageTitle,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                subtitle: Padding(
-                                  padding: const EdgeInsets.only(top: 4),
-                                  child: Text(
-                                    '${stage.questions.length} أسئلة  •  مكافأة ${stage.rewardCoins} كوينز',
+                                );
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(18),
+                                  border: Border.all(
+                                    color: const Color(0xFFB7DEC9),
+                                    width: 1.5,
                                   ),
                                 ),
-                                trailing: isUnlocked
-                                    ? const Icon(
-                                        Icons.arrow_back_ios_new,
-                                        size: 16,
-                                        color: Color(0xFF1E6B4B),
-                                      )
-                                    : null,
-                                onTap: isUnlocked ? () => _openStage(stage) : null,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 30,
+                                      backgroundColor:
+                                          const Color(0xFF1E6B4B).withOpacity(0.12),
+                                      child: Icon(
+                                        _iconForCategory(cat.categoryId),
+                                        size: 32,
+                                        color: const Color(0xFF1E6B4B),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      cat.categoryTitle,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      '${cat.stages.length} مراحل',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        color: Colors.black54,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             );
                           },
