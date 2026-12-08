@@ -18,6 +18,7 @@ class SyriaQuizApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'تحدي الشام والثقافة',
       theme: ThemeData(
+        fontFamily: 'Cairo',
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF1E6B4B),
           primary: const Color(0xFF1E6B4B),
