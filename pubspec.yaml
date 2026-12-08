@@ -8,10 +8,6 @@ environment:
 
 dependencies:
   flutter:
-  fonts:
-    - family: Cairo
-      fonts:
-        - asset: assets/cairo.ttf
     sdk: flutter
   audioplayers: ^6.1.0
 
@@ -22,6 +18,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/cairo.ttf
   assets:
     - assets/data/
     - assets/audio/
