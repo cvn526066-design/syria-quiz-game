@@ -1,0 +1,1132 @@
+{
+  "categories": [
+    {
+      "category_id": "syrian_series",
+      "category_title": "مسلسلات سورية",
+      "stages": [
+        {
+          "stage_number": 1,
+          "stage_title": "المرحلة 1: البداية الشامية",
+          "reward_coins": 50,
+          "questions": [
+            {
+              "id": "syrian_series_s1_q1",
+              "type": "text",
+              "prompt": "ما اسم الحارة التي تدور فيها أحداث مسلسل باب الحارة؟",
+              "options": ["حارة الضبع", "حارة الميدان", "حارة الشاغور", "حارة القنوات"],
+              "correct_index": 0,
+              "explanation": "تدور أحداث الأجزاء الأولى من باب الحارة في حارة الضبع."
+            },
+            {
+              "id": "syrian_series_s1_q2",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع: من هو الفنان الذي أدى شخصية أبو عصام؟",
+              "audio_url": "assets/audio/syrian_series_s1_q2.mp3",
+              "options": ["عباس النوري", "سلوم حداد", "بسام كوسا", "أيمن زيدان"],
+              "correct_index": 0,
+              "explanation": "جسد عباس النوري شخصية أبو عصام في باب الحارة."
+            },
+            {
+              "id": "syrian_series_s1_q3",
+              "type": "image",
+              "prompt": "انظر إلى الصورة: ما اسم المسلسل الذي تظهر فيه هذه الشخصية؟",
+              "image_url": "assets/images/syrian_series_s1_q3.jpg",
+              "options": ["ضيعة ضايعة", "باب الحارة", "الفصول الأربعة", "أيام شامية"],
+              "correct_index": 1,
+              "explanation": "الصورة مخصصة لشخصية من مسلسل باب الحارة."
+            },
+            {
+              "id": "syrian_series_s1_q4",
+              "type": "text",
+              "prompt": "من هو الممثل الذي أدى شخصية أسعد خرشوف في مسلسل ضيعة ضايعة؟",
+              "options": ["باسم ياخور", "أيمن رضا", "دريد لحام", "عابد فهد"],
+              "correct_index": 0,
+              "explanation": "أدى باسم ياخور شخصية أسعد في مسلسل ضيعة ضايعة."
+            },
+            {
+              "id": "syrian_series_s1_q5",
+              "type": "audio",
+              "prompt": "استمع إلى الشارة وحدد اسم المسلسل السوري.",
+              "audio_url": "assets/audio/syrian_series_s1_q5.mp3",
+              "options": ["الخوالي", "ليالي الصالحية", "أيام شامية", "العبابيد"],
+              "correct_index": 1,
+              "explanation": "المقطع الصوتي مخصص لشارة مسلسل ليالي الصالحية."
+            },
+            {
+              "id": "syrian_series_s1_q6",
+              "type": "text",
+              "prompt": "من أخرج مسلسل التغريبة الفلسطينية؟",
+              "options": ["حاتم علي", "بسام الملا", "رشا شربتجي", "نجدة أنزور"],
+              "correct_index": 0,
+              "explanation": "أخرج حاتم علي مسلسل التغريبة الفلسطينية."
+            },
+            {
+              "id": "syrian_series_s1_q7",
+              "type": "image",
+              "prompt": "من هو الممثل الظاهر في الصورة؟",
+              "image_url": "assets/images/syrian_series_s1_q7.jpg",
+              "options": ["جمال سليمان", "تيم حسن", "باسم ياخور", "قصي خولي"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة للفنان جمال سليمان."
+            },
+            {
+              "id": "syrian_series_s1_q8",
+              "type": "text",
+              "prompt": "ما اسم المسلسل السوري الذي تدور أحداثه في قرية أم الطنافس الفوقا؟",
+              "options": ["ضيعة ضايعة", "بقعة ضوء", "عيلة خمس نجوم", "مرايا"],
+              "correct_index": 0,
+              "explanation": "أم الطنافس الفوقا هي القرية الخيالية في ضيعة ضايعة."
+            },
+            {
+              "id": "syrian_series_s1_q9",
+              "type": "audio",
+              "prompt": "من صاحب العبارة الساخرة «الحياة مضرة بالصحة» في هذا المقطع؟",
+              "audio_url": "assets/audio/syrian_series_s1_q9.mp3",
+              "options": ["المقدم رؤوف", "غوار الطوشة", "أبو عصام", "أسعد خرشوف"],
+              "correct_index": 0,
+              "explanation": "المقدم رؤوف هو الإجابة الصحيحة في هذه العبارة."
+            },
+            {
+              "id": "syrian_series_s1_q10",
+              "type": "text",
+              "prompt": "من الفنان الذي اشتهر بشخصية غوار الطوشة؟",
+              "options": ["دريد لحام", "نهاد قلعي", "رفيق سبيعي", "ياسر العظمة"],
+              "correct_index": 0,
+              "explanation": "اشتهر دريد لحام بأداء شخصية غوار الطوشة."
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "stage_title": "المرحلة 2: نجوم الدراما",
+          "reward_coins": 100,
+          "questions": [
+            {
+              "id": "syrian_series_s2_q1",
+              "type": "text",
+              "prompt": "من أخرج مسلسل زمن العار؟",
+              "options": ["رشا شربتجي", "حاتم علي", "بسام الملا", "الليث حجو"],
+              "correct_index": 0,
+              "explanation": "أخرجت رشا شربتجي مسلسل زمن العار."
+            },
+            {
+              "id": "syrian_series_s2_q2",
+              "type": "audio",
+              "prompt": "استمع إلى صوت الممثل وحدد اسمه.",
+              "audio_url": "assets/audio/syrian_series_s2_q2.mp3",
+              "options": ["سلوم حداد", "جمال سليمان", "عابد فهد", "قصي خولي"],
+              "correct_index": 0,
+              "explanation": "المقطع الصوتي مخصص للفنان سلوم حداد."
+            },
+            {
+              "id": "syrian_series_s2_q3",
+              "type": "image",
+              "prompt": "إلى أي مسلسل تنتمي الشخصية الظاهرة في الصورة؟",
+              "image_url": "assets/images/syrian_series_s2_q3.jpg",
+              "options": ["الفصول الأربعة", "الندم", "الولادة من الخاصرة", "زمن العار"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لشخصية من مسلسل الفصول الأربعة."
+            },
+            {
+              "id": "syrian_series_s2_q4",
+              "type": "text",
+              "prompt": "من جسد شخصية جميل في مسلسل الفصول الأربعة؟",
+              "options": ["بسام كوسا", "أيمن زيدان", "جمال سليمان", "دريد لحام"],
+              "correct_index": 0,
+              "explanation": "أدى بسام كوسا شخصية جميل في المسلسل."
+            },
+            {
+              "id": "syrian_series_s2_q5",
+              "type": "audio",
+              "prompt": "استمع إلى شارة المسلسل وحدد عنوانه.",
+              "audio_url": "assets/audio/syrian_series_s2_q5.mp3",
+              "options": ["التغريبة الفلسطينية", "أيام شامية", "الخوالي", "ليالي الصالحية"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لشارة التغريبة الفلسطينية."
+            },
+            {
+              "id": "syrian_series_s2_q6",
+              "type": "text",
+              "prompt": "من هو بطل مسلسل الهيبة في موسمه الأول؟",
+              "options": ["تيم حسن", "قصي خولي", "باسم ياخور", "عابد فهد"],
+              "correct_index": 0,
+              "explanation": "أدى تيم حسن شخصية جبل شيخ الجبل."
+            },
+            {
+              "id": "syrian_series_s2_q7",
+              "type": "image",
+              "prompt": "من الفنان الظاهر في الصورة؟",
+              "image_url": "assets/images/syrian_series_s2_q7.jpg",
+              "options": ["أيمن زيدان", "دريد لحام", "بسام كوسا", "سلوم حداد"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة للفنان أيمن زيدان."
+            },
+            {
+              "id": "syrian_series_s2_q8",
+              "type": "text",
+              "prompt": "ما اسم المسلسل الذي تناول حياة عائلة شامية في أربعة فصول؟",
+              "options": ["الفصول الأربعة", "أيام شامية", "باب الحارة", "أهل الراية"],
+              "correct_index": 0,
+              "explanation": "الفصول الأربعة مسلسل اجتماعي يتناول حياة عائلة سورية."
+            },
+            {
+              "id": "syrian_series_s2_q9",
+              "type": "audio",
+              "prompt": "من الممثل الذي تسمع صوته في المقطع؟",
+              "audio_url": "assets/audio/syrian_series_s2_q9.mp3",
+              "options": ["ياسر العظمة", "رفيق سبيعي", "نهاد قلعي", "عابد فهد"],
+              "correct_index": 0,
+              "explanation": "المقطع الصوتي مخصص للفنان ياسر العظمة."
+            },
+            {
+              "id": "syrian_series_s2_q10",
+              "type": "text",
+              "prompt": "من مخرج مسلسل ضيعة ضايعة؟",
+              "options": ["الليث حجو", "حاتم علي", "بسام الملا", "نجدة أنزور"],
+              "correct_index": 0,
+              "explanation": "أخرج الليث حجو مسلسل ضيعة ضايعة."
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "stage_title": "المرحلة 3: تحدي الدراما السورية",
+          "reward_coins": 150,
+          "questions": [
+            {
+              "id": "syrian_series_s3_q1",
+              "type": "text",
+              "prompt": "في أي عام عُرض مسلسل التغريبة الفلسطينية لأول مرة؟",
+              "options": ["2004", "2000", "2007", "2010"],
+              "correct_index": 0,
+              "explanation": "عُرض مسلسل التغريبة الفلسطينية عام 2004."
+            },
+            {
+              "id": "syrian_series_s3_q2",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم الشخصية التي يتحدث عنها.",
+              "audio_url": "assets/audio/syrian_series_s3_q2.mp3",
+              "options": ["أبو حاتم", "أبو عصام", "أبو شهاب", "أبو غالب"],
+              "correct_index": 1,
+              "explanation": "المقطع مخصص لشخصية أبو عصام."
+            },
+            {
+              "id": "syrian_series_s3_q3",
+              "type": "image",
+              "prompt": "ما اسم المسلسل الذي تظهر منه هذه اللقطة؟",
+              "image_url": "assets/images/syrian_series_s3_q3.jpg",
+              "options": ["الخوالي", "العبابيد", "الزير سالم", "صلاح الدين الأيوبي"],
+              "correct_index": 2,
+              "explanation": "الصورة مخصصة لمسلسل الزير سالم."
+            },
+            {
+              "id": "syrian_series_s3_q4",
+              "type": "text",
+              "prompt": "من أدى شخصية الزير سالم في المسلسل السوري الشهير؟",
+              "options": ["سلوم حداد", "جمال سليمان", "أيمن زيدان", "بسام كوسا"],
+              "correct_index": 0,
+              "explanation": "جسد سلوم حداد شخصية الزير سالم."
+            },
+            {
+              "id": "syrian_series_s3_q5",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم العمل الدرامي.",
+              "audio_url": "assets/audio/syrian_series_s3_q5.mp3",
+              "options": ["الندم", "غزلان في غابة الذئاب", "أهل الغرام", "قلم حمرة"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لمسلسل الندم."
+            },
+            {
+              "id": "syrian_series_s3_q6",
+              "type": "text",
+              "prompt": "من مخرج مسلسل الزير سالم؟",
+              "options": ["حاتم علي", "بسام الملا", "الليث حجو", "رشا شربتجي"],
+              "correct_index": 0,
+              "explanation": "أخرج حاتم علي مسلسل الزير سالم."
+            },
+            {
+              "id": "syrian_series_s3_q7",
+              "type": "image",
+              "prompt": "ما اسم الفنان الظاهر في الصورة؟",
+              "image_url": "assets/images/syrian_series_s3_q7.jpg",
+              "options": ["رفيق سبيعي", "دريد لحام", "نهاد قلعي", "ياسر العظمة"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة للفنان رفيق سبيعي."
+            },
+            {
+              "id": "syrian_series_s3_q8",
+              "type": "text",
+              "prompt": "ما اسم المسلسل السوري الذي اشتهر بشخصية ممدوح عدوان؟",
+              "options": ["نهاية رجل شجاع", "باب الحارة", "ضيعة ضايعة", "أيام شامية"],
+              "correct_index": 0,
+              "explanation": "نهاية رجل شجاع مقتبس من رواية للكاتب حنا مينه."
+            },
+            {
+              "id": "syrian_series_s3_q9",
+              "type": "audio",
+              "prompt": "استمع إلى الشارة وحدد اسم المسلسل.",
+              "audio_url": "assets/audio/syrian_series_s3_q9.mp3",
+              "options": ["أحلام كبيرة", "الفصول الأربعة", "زمن العار", "الانتظار"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لشارة مسلسل أحلام كبيرة."
+            },
+            {
+              "id": "syrian_series_s3_q10",
+              "type": "text",
+              "prompt": "من مؤلف رواية نهاية رجل شجاع؟",
+              "options": ["حنا مينه", "نزار قباني", "محمد الماغوط", "حيدر حيدر"],
+              "correct_index": 0,
+              "explanation": "الرواية من تأليف الأديب السوري حنا مينه."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": "religious",
+      "category_title": "دينية",
+      "stages": [
+        {
+          "stage_number": 1,
+          "stage_title": "المرحلة 1: أساسيات الإسلام",
+          "reward_coins": 50,
+          "questions": [
+            {
+              "id": "religious_s1_q1",
+              "type": "text",
+              "prompt": "كم عدد أركان الإسلام؟",
+              "options": ["خمسة", "أربعة", "ستة", "سبعة"],
+              "correct_index": 0,
+              "explanation": "أركان الإسلام خمسة كما ورد في حديث جبريل."
+            },
+            {
+              "id": "religious_s1_q2",
+              "type": "audio",
+              "prompt": "استمع إلى التلاوة وحدد اسم السورة.",
+              "audio_url": "assets/audio/religious_s1_q2.mp3",
+              "options": ["سورة الفاتحة", "سورة الإخلاص", "سورة الفلق", "سورة الناس"],
+              "correct_index": 0,
+              "explanation": "المقطع الصوتي مخصص لسورة الفاتحة."
+            },
+            {
+              "id": "religious_s1_q3",
+              "type": "image",
+              "prompt": "ما اسم المسجد الظاهر في الصورة؟",
+              "image_url": "assets/images/religious_s1_q3.jpg",
+              "options": ["المسجد الحرام", "المسجد النبوي", "المسجد الأقصى", "الجامع الأموي"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة للمسجد الحرام في مكة المكرمة."
+            },
+            {
+              "id": "religious_s1_q4",
+              "type": "text",
+              "prompt": "من هو خاتم الأنبياء والمرسلين؟",
+              "options": ["محمد صلى الله عليه وسلم", "عيسى عليه السلام", "موسى عليه السلام", "إبراهيم عليه السلام"],
+              "correct_index": 0,
+              "explanation": "محمد صلى الله عليه وسلم خاتم الأنبياء والمرسلين."
+            },
+            {
+              "id": "religious_s1_q5",
+              "type": "audio",
+              "prompt": "استمع إلى الآية وحدد السورة التي تنتمي إليها.",
+              "audio_url": "assets/audio/religious_s1_q5.mp3",
+              "options": ["سورة الإخلاص", "سورة الكوثر", "سورة العصر", "سورة الفيل"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لسورة الإخلاص."
+            },
+            {
+              "id": "religious_s1_q6",
+              "type": "text",
+              "prompt": "كم عدد الصلوات المفروضة في اليوم والليلة؟",
+              "options": ["خمس صلوات", "ثلاث صلوات", "أربع صلوات", "ست صلوات"],
+              "correct_index": 0,
+              "explanation": "الصلوات المفروضة خمس في اليوم والليلة."
+            },
+            {
+              "id": "religious_s1_q7",
+              "type": "image",
+              "prompt": "ما اسم هذا النبي الذي يظهر في الصورة الرمزية؟",
+              "image_url": "assets/images/religious_s1_q7.jpg",
+              "options": ["آدم عليه السلام", "نوح عليه السلام", "موسى عليه السلام", "يوسف عليه السلام"],
+              "correct_index": 1,
+              "explanation": "الصورة الرمزية مخصصة للنبي نوح عليه السلام."
+            },
+            {
+              "id": "religious_s1_q8",
+              "type": "text",
+              "prompt": "ما أول سورة في ترتيب المصحف الشريف؟",
+              "options": ["الفاتحة", "البقرة", "الإخلاص", "الناس"],
+              "correct_index": 0,
+              "explanation": "سورة الفاتحة هي أول سور المصحف."
+            },
+            {
+              "id": "religious_s1_q9",
+              "type": "audio",
+              "prompt": "استمع إلى الأذان وحدد الصلاة التي يضاف في أذانها قول الصلاة خير من النوم.",
+              "audio_url": "assets/audio/religious_s1_q9.mp3",
+              "options": ["الفجر", "الظهر", "العصر", "العشاء"],
+              "correct_index": 0,
+              "explanation": "تقال التثويبة في أذان صلاة الفجر."
+            },
+            {
+              "id": "religious_s1_q10",
+              "type": "text",
+              "prompt": "في أي شهر يصوم المسلمون؟",
+              "options": ["رمضان", "شعبان", "محرم", "رجب"],
+              "correct_index": 0,
+              "explanation": "فرض صيام شهر رمضان على المسلمين."
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "stage_title": "المرحلة 2: قصص الأنبياء",
+          "reward_coins": 100,
+          "questions": [
+            {
+              "id": "religious_s2_q1",
+              "type": "text",
+              "prompt": "من هو النبي الذي ابتلعه الحوت؟",
+              "options": ["يونس عليه السلام", "يوسف عليه السلام", "إبراهيم عليه السلام", "أيوب عليه السلام"],
+              "correct_index": 0,
+              "explanation": "ابتلع الحوت النبي يونس عليه السلام."
+            },
+            {
+              "id": "religious_s2_q2",
+              "type": "audio",
+              "prompt": "استمع إلى التلاوة وحدد اسم النبي المذكور فيها.",
+              "audio_url": "assets/audio/religious_s2_q2.mp3",
+              "options": ["موسى عليه السلام", "عيسى عليه السلام", "داود عليه السلام", "سليمان عليه السلام"],
+              "correct_index": 0,
+              "explanation": "المقطع يتضمن ذكر النبي موسى عليه السلام."
+            },
+            {
+              "id": "religious_s2_q3",
+              "type": "image",
+              "prompt": "ما اسم المكان المقدس الظاهر في الصورة؟",
+              "image_url": "assets/images/religious_s2_q3.jpg",
+              "options": ["غار حراء", "غار ثور", "جبل أحد", "جبل عرفات"],
+              "correct_index": 0,
+              "explanation": "غار حراء هو المكان الذي نزل فيه أول الوحي."
+            },
+            {
+              "id": "religious_s2_q4",
+              "type": "text",
+              "prompt": "من هو النبي الذي كلمه الله تكليماً؟",
+              "options": ["موسى عليه السلام", "إبراهيم عليه السلام", "إسماعيل عليه السلام", "يعقوب عليه السلام"],
+              "correct_index": 0,
+              "explanation": "وصف الله تعالى موسى عليه السلام بأنه كليم الله."
+            },
+            {
+              "id": "religious_s2_q5",
+              "type": "audio",
+              "prompt": "استمع إلى الآيات وحدد اسم السورة.",
+              "audio_url": "assets/audio/religious_s2_q5.mp3",
+              "options": ["سورة مريم", "سورة يوسف", "سورة طه", "سورة الأنبياء"],
+              "correct_index": 1,
+              "explanation": "المقطع مخصص لسورة يوسف."
+            },
+            {
+              "id": "religious_s2_q6",
+              "type": "text",
+              "prompt": "من هو النبي الذي بنى السفينة بأمر الله؟",
+              "options": ["نوح عليه السلام", "إدريس عليه السلام", "هود عليه السلام", "صالح عليه السلام"],
+              "correct_index": 0,
+              "explanation": "بنى نوح عليه السلام السفينة بأمر الله."
+            },
+            {
+              "id": "religious_s2_q7",
+              "type": "image",
+              "prompt": "ما اسم المسجد الذي كان أولى القبلتين؟",
+              "image_url": "assets/images/religious_s2_q7.jpg",
+              "options": ["المسجد الأقصى", "المسجد الحرام", "المسجد النبوي", "مسجد قباء"],
+              "correct_index": 0,
+              "explanation": "كان المسجد الأقصى أولى القبلتين للمسلمين."
+            },
+            {
+              "id": "religious_s2_q8",
+              "type": "text",
+              "prompt": "من هو والد النبي يوسف عليه السلام؟",
+              "options": ["يعقوب عليه السلام", "إسحاق عليه السلام", "إبراهيم عليه السلام", "إسماعيل عليه السلام"],
+              "correct_index": 0,
+              "explanation": "يعقوب عليه السلام هو والد يوسف عليه السلام."
+            },
+            {
+              "id": "religious_s2_q9",
+              "type": "audio",
+              "prompt": "استمع إلى الآيات وحدد اسم النبي الذي دعا ربه بالشفاء.",
+              "audio_url": "assets/audio/religious_s2_q9.mp3",
+              "options": ["أيوب عليه السلام", "يونس عليه السلام", "زكريا عليه السلام", "هارون عليه السلام"],
+              "correct_index": 0,
+              "explanation": "ابتلى الله أيوب عليه السلام بالمرض فصبر ودعاه."
+            },
+            {
+              "id": "religious_s2_q10",
+              "type": "text",
+              "prompt": "من هو النبي الذي أُلقي في النار فجعلها الله برداً وسلاماً؟",
+              "options": ["إبراهيم عليه السلام", "موسى عليه السلام", "عيسى عليه السلام", "لوط عليه السلام"],
+              "correct_index": 0,
+              "explanation": "نجّى الله إبراهيم عليه السلام من النار."
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "stage_title": "المرحلة 3: معلومات إسلامية متقدمة",
+          "reward_coins": 150,
+          "questions": [
+            {
+              "id": "religious_s3_q1",
+              "type": "text",
+              "prompt": "كم عدد سور القرآن الكريم؟",
+              "options": ["114", "110", "120", "100"],
+              "correct_index": 0,
+              "explanation": "يتكون القرآن الكريم من 114 سورة."
+            },
+            {
+              "id": "religious_s3_q2",
+              "type": "audio",
+              "prompt": "استمع إلى التلاوة وحدد السورة التي تبدأ بآية اقرأ باسم ربك.",
+              "audio_url": "assets/audio/religious_s3_q2.mp3",
+              "options": ["العلق", "المدثر", "المزمل", "القلم"],
+              "correct_index": 0,
+              "explanation": "سورة العلق تبدأ بقوله تعالى اقرأ باسم ربك الذي خلق."
+            },
+            {
+              "id": "religious_s3_q3",
+              "type": "image",
+              "prompt": "ما اسم هذا الجبل المرتبط بمناسك الحج؟",
+              "image_url": "assets/images/religious_s3_q3.jpg",
+              "options": ["جبل الرحمة", "جبل أحد", "جبل النور", "جبل ثور"],
+              "correct_index": 0,
+              "explanation": "جبل الرحمة يقع في مشعر عرفات."
+            },
+            {
+              "id": "religious_s3_q4",
+              "type": "text",
+              "prompt": "من هو أول الخلفاء الراشدين؟",
+              "options": ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"],
+              "correct_index": 0,
+              "explanation": "أبو بكر الصديق هو أول الخلفاء الراشدين."
+            },
+            {
+              "id": "religious_s3_q5",
+              "type": "audio",
+              "prompt": "استمع إلى الحديث وحدد الصحابي الراوي له.",
+              "audio_url": "assets/audio/religious_s3_q5.mp3",
+              "options": ["أبو هريرة", "أنس بن مالك", "عبد الله بن عمر", "عائشة رضي الله عنها"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لحديث رواه أبو هريرة."
+            },
+            {
+              "id": "religious_s3_q6",
+              "type": "text",
+              "prompt": "ما أطول سورة في القرآن الكريم؟",
+              "options": ["سورة البقرة", "سورة آل عمران", "سورة النساء", "سورة المائدة"],
+              "correct_index": 0,
+              "explanation": "سورة البقرة هي أطول سور القرآن الكريم."
+            },
+            {
+              "id": "religious_s3_q7",
+              "type": "image",
+              "prompt": "ما اسم المعلم التاريخي الظاهر في الصورة؟",
+              "image_url": "assets/images/religious_s3_q7.jpg",
+              "options": ["مسجد قباء", "المسجد الأموي", "مسجد القبلتين", "المسجد الأزهر"],
+              "correct_index": 0,
+              "explanation": "مسجد قباء أول مسجد أسسه النبي صلى الله عليه وسلم في المدينة."
+            },
+            {
+              "id": "religious_s3_q8",
+              "type": "text",
+              "prompt": "في أي سنة هجرية وقعت غزوة بدر الكبرى؟",
+              "options": ["2 هـ", "3 هـ", "5 هـ", "8 هـ"],
+              "correct_index": 0,
+              "explanation": "وقعت غزوة بدر الكبرى في السنة الثانية للهجرة."
+            },
+            {
+              "id": "religious_s3_q9",
+              "type": "audio",
+              "prompt": "استمع إلى التلاوة وحدد اسم السورة.",
+              "audio_url": "assets/audio/religious_s3_q9.mp3",
+              "options": ["الرحمن", "الواقعة", "الملك", "النبأ"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لسورة الرحمن."
+            },
+            {
+              "id": "religious_s3_q10",
+              "type": "text",
+              "prompt": "من هو الصحابي الملقب بسيف الله المسلول؟",
+              "options": ["خالد بن الوليد", "حمزة بن عبد المطلب", "علي بن أبي طالب", "سعد بن أبي وقاص"],
+              "correct_index": 0,
+              "explanation": "اشتهر خالد بن الوليد بلقب سيف الله المسلول."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": "sports",
+      "category_title": "رياضة",
+      "stages": [
+        {
+          "stage_number": 1,
+          "stage_title": "المرحلة 1: أساسيات الرياضة",
+          "reward_coins": 50,
+          "questions": [
+            {
+              "id": "sports_s1_q1",
+              "type": "text",
+              "prompt": "كم عدد اللاعبين الأساسيين في فريق كرة القدم داخل الملعب؟",
+              "options": ["11", "10", "9", "12"],
+              "correct_index": 0,
+              "explanation": "يتكون فريق كرة القدم من 11 لاعباً داخل الملعب."
+            },
+            {
+              "id": "sports_s1_q2",
+              "type": "audio",
+              "prompt": "استمع إلى صوت التعليق وحدد الرياضة التي يتحدث عنها.",
+              "audio_url": "assets/audio/sports_s1_q2.mp3",
+              "options": ["كرة القدم", "كرة السلة", "التنس", "الكرة الطائرة"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص للتعليق على مباراة كرة قدم."
+            },
+            {
+              "id": "sports_s1_q3",
+              "type": "image",
+              "prompt": "ما اسم البطولة الظاهرة في الصورة؟",
+              "image_url": "assets/images/sports_s1_q3.jpg",
+              "options": ["كأس العالم", "كأس آسيا", "كأس أفريقيا", "كوبا أمريكا"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لكأس العالم لكرة القدم."
+            },
+            {
+              "id": "sports_s1_q4",
+              "type": "text",
+              "prompt": "كم تبلغ مدة مباراة كرة القدم الرسمية دون الوقت بدل الضائع؟",
+              "options": ["90 دقيقة", "80 دقيقة", "100 دقيقة", "60 دقيقة"],
+              "correct_index": 0,
+              "explanation": "تتكون المباراة من شوطين مدة كل منهما 45 دقيقة."
+            },
+            {
+              "id": "sports_s1_q5",
+              "type": "audio",
+              "prompt": "استمع إلى النشيد وحدد المنتخب الذي ينتمي إليه.",
+              "audio_url": "assets/audio/sports_s1_q5.mp3",
+              "options": ["البرازيل", "الأرجنتين", "فرنسا", "ألمانيا"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص للنشيد الوطني البرازيلي."
+            },
+            {
+              "id": "sports_s1_q6",
+              "type": "text",
+              "prompt": "كم نقطة تحتسب الرمية الحرة الناجحة في كرة السلة؟",
+              "options": ["نقطة واحدة", "نقطتان", "ثلاث نقاط", "أربع نقاط"],
+              "correct_index": 0,
+              "explanation": "تحتسب الرمية الحرة الناجحة نقطة واحدة."
+            },
+            {
+              "id": "sports_s1_q7",
+              "type": "image",
+              "prompt": "ما اسم الرياضة التي تستخدم فيها هذه الكرة؟",
+              "image_url": "assets/images/sports_s1_q7.jpg",
+              "options": ["كرة الطائرة", "كرة القدم", "الرجبي", "كرة اليد"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لكرة الطائرة."
+            },
+            {
+              "id": "sports_s1_q8",
+              "type": "text",
+              "prompt": "كم عدد الحلقات في شعار الألعاب الأولمبية؟",
+              "options": ["5", "4", "6", "7"],
+              "correct_index": 0,
+              "explanation": "يتكون الشعار الأولمبي من خمس حلقات متداخلة."
+            },
+            {
+              "id": "sports_s1_q9",
+              "type": "audio",
+              "prompt": "استمع إلى صوت التعليق وحدد اسم الرياضة.",
+              "audio_url": "assets/audio/sports_s1_q9.mp3",
+              "options": ["التنس", "الملاكمة", "السباحة", "ألعاب القوى"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص للتعليق على مباراة تنس."
+            },
+            {
+              "id": "sports_s1_q10",
+              "type": "text",
+              "prompt": "ما الدولة التي استضافت كأس العالم لكرة القدم عام 2022؟",
+              "options": ["قطر", "روسيا", "البرازيل", "ألمانيا"],
+              "correct_index": 0,
+              "explanation": "استضافت قطر كأس العالم 2022."
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "stage_title": "المرحلة 2: نجوم ومنافسات",
+          "reward_coins": 100,
+          "questions": [
+            {
+              "id": "sports_s2_q1",
+              "type": "text",
+              "prompt": "من فاز بكأس العالم لكرة القدم عام 2022؟",
+              "options": ["الأرجنتين", "فرنسا", "البرازيل", "كرواتيا"],
+              "correct_index": 0,
+              "explanation": "توج المنتخب الأرجنتيني بلقب كأس العالم 2022."
+            },
+            {
+              "id": "sports_s2_q2",
+              "type": "audio",
+              "prompt": "استمع إلى صوت اللاعب وحدد اسمه.",
+              "audio_url": "assets/audio/sports_s2_q2.mp3",
+              "options": ["ليونيل ميسي", "كريستيانو رونالدو", "نيمار", "كيليان مبابي"],
+              "correct_index": 0,
+              "explanation": "المقطع الصوتي مخصص لليونيل ميسي."
+            },
+            {
+              "id": "sports_s2_q3",
+              "type": "image",
+              "prompt": "ما اسم النادي الظاهر في الشعار؟",
+              "image_url": "assets/images/sports_s2_q3.jpg",
+              "options": ["ريال مدريد", "برشلونة", "مانشستر يونايتد", "بايرن ميونخ"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لشعار ريال مدريد."
+            },
+            {
+              "id": "sports_s2_q4",
+              "type": "text",
+              "prompt": "من اللاعب المعروف بلقب الدون؟",
+              "options": ["كريستيانو رونالدو", "ليونيل ميسي", "رونالدينيو", "زين الدين زيدان"],
+              "correct_index": 0,
+              "explanation": "يشتهر كريستيانو رونالدو بلقب الدون."
+            },
+            {
+              "id": "sports_s2_q5",
+              "type": "audio",
+              "prompt": "استمع إلى التعليق وحدد اسم اللاعب صاحب الهدف.",
+              "audio_url": "assets/audio/sports_s2_q5.mp3",
+              "options": ["محمد صلاح", "رياض محرز", "ساديو ماني", "هاري كين"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لهدف سجله محمد صلاح."
+            },
+            {
+              "id": "sports_s2_q6",
+              "type": "text",
+              "prompt": "كم مرة فازت البرازيل بكأس العالم حتى نهاية نسخة 2022؟",
+              "options": ["5 مرات", "4 مرات", "6 مرات", "3 مرات"],
+              "correct_index": 0,
+              "explanation": "فازت البرازيل بالبطولة خمس مرات."
+            },
+            {
+              "id": "sports_s2_q7",
+              "type": "image",
+              "prompt": "ما اسم الملعب الظاهر في الصورة؟",
+              "image_url": "assets/images/sports_s2_q7.jpg",
+              "options": ["سانتياغو برنابيو", "كامب نو", "ويمبلي", "أولد ترافورد"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لملعب سانتياغو برنابيو."
+            },
+            {
+              "id": "sports_s2_q8",
+              "type": "text",
+              "prompt": "من فاز ببطولة كأس العالم 2018؟",
+              "options": ["فرنسا", "كرواتيا", "بلجيكا", "ألمانيا"],
+              "correct_index": 0,
+              "explanation": "فازت فرنسا على كرواتيا في نهائي مونديال 2018."
+            },
+            {
+              "id": "sports_s2_q9",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم الرياضة.",
+              "audio_url": "assets/audio/sports_s2_q9.mp3",
+              "options": ["الملاكمة", "المصارعة", "الكاراتيه", "الجودو"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لرياضة الملاكمة."
+            },
+            {
+              "id": "sports_s2_q10",
+              "type": "text",
+              "prompt": "ما المنتخب الذي فاز بكأس آسيا 2023 التي أقيمت عام 2024؟",
+              "options": ["قطر", "اليابان", "الأردن", "كوريا الجنوبية"],
+              "correct_index": 0,
+              "explanation": "فازت قطر بلقب كأس آسيا 2023 في فبراير 2024."
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "stage_title": "المرحلة 3: أبطال العالم",
+          "reward_coins": 150,
+          "questions": [
+            {
+              "id": "sports_s3_q1",
+              "type": "text",
+              "prompt": "من فاز بكأس العالم لكرة القدم عام 2010؟",
+              "options": ["إسبانيا", "هولندا", "ألمانيا", "البرازيل"],
+              "correct_index": 0,
+              "explanation": "فازت إسبانيا بلقب كأس العالم 2010."
+            },
+            {
+              "id": "sports_s3_q2",
+              "type": "audio",
+              "prompt": "استمع إلى التعليق وحدد اللاعب المقصود.",
+              "audio_url": "assets/audio/sports_s3_q2.mp3",
+              "options": ["دييغو مارادونا", "بيليه", "زين الدين زيدان", "رونالدو البرازيلي"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص للأسطورة الأرجنتينية دييغو مارادونا."
+            },
+            {
+              "id": "sports_s3_q3",
+              "type": "image",
+              "prompt": "ما اسم البطولة التي تمثلها هذه الكأس؟",
+              "image_url": "assets/images/sports_s3_q3.jpg",
+              "options": ["دوري أبطال أوروبا", "كأس العالم", "كأس أمم أفريقيا", "كأس آسيا"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لكأس دوري أبطال أوروبا."
+            },
+            {
+              "id": "sports_s3_q4",
+              "type": "text",
+              "prompt": "من أكثر المنتخبات تتويجاً بكأس أمم أفريقيا حتى نهاية نسخة 2023؟",
+              "options": ["مصر", "الكاميرون", "نيجيريا", "غانا"],
+              "correct_index": 0,
+              "explanation": "مصر هي صاحبة الرقم القياسي في عدد ألقاب البطولة."
+            },
+            {
+              "id": "sports_s3_q5",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم المعلق الرياضي.",
+              "audio_url": "assets/audio/sports_s3_q5.mp3",
+              "options": ["عصام الشوالي", "حفيظ دراجي", "رؤوف خليف", "علي سعيد الكعبي"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص للمعلق عصام الشوالي."
+            },
+            {
+              "id": "sports_s3_q6",
+              "type": "text",
+              "prompt": "في أي دولة أقيمت الألعاب الأولمبية الصيفية عام 2016؟",
+              "options": ["البرازيل", "الصين", "اليابان", "بريطانيا"],
+              "correct_index": 0,
+              "explanation": "أقيمت أولمبياد 2016 في مدينة ريو دي جانيرو بالبرازيل."
+            },
+            {
+              "id": "sports_s3_q7",
+              "type": "image",
+              "prompt": "من هو اللاعب الظاهر في الصورة؟",
+              "image_url": "assets/images/sports_s3_q7.jpg",
+              "options": ["كيليان مبابي", "إيرلينغ هالاند", "ليونيل ميسي", "كريم بنزيما"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة للاعب الفرنسي كيليان مبابي."
+            },
+            {
+              "id": "sports_s3_q8",
+              "type": "text",
+              "prompt": "ما الدولة التي فازت بأول نسخة من كأس العالم لكرة القدم عام 1930؟",
+              "options": ["الأوروغواي", "الأرجنتين", "إيطاليا", "البرازيل"],
+              "correct_index": 0,
+              "explanation": "فازت الأوروغواي بأول بطولة لكأس العالم."
+            },
+            {
+              "id": "sports_s3_q9",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم النادي الذي يتحدث عنه المعلق.",
+              "audio_url": "assets/audio/sports_s3_q9.mp3",
+              "options": ["برشلونة", "ريال مدريد", "ليفربول", "مانشستر سيتي"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لنادي برشلونة."
+            },
+            {
+              "id": "sports_s3_q10",
+              "type": "text",
+              "prompt": "من اللاعب الذي فاز بالكرة الذهبية ثماني مرات حتى عام 2023؟",
+              "options": ["ليونيل ميسي", "كريستيانو رونالدو", "لوكا مودريتش", "رونالدينيو"],
+              "correct_index": 0,
+              "explanation": "حقق ليونيل ميسي الكرة الذهبية للمرة الثامنة عام 2023."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category_id": "syrian_history",
+      "category_title": "تاريخ سورية",
+      "stages": [
+        {
+          "stage_number": 1,
+          "stage_title": "المرحلة 1: سورية عبر التاريخ",
+          "reward_coins": 50,
+          "questions": [
+            {
+              "id": "syrian_history_s1_q1",
+              "type": "text",
+              "prompt": "ما عاصمة الجمهورية العربية السورية؟",
+              "options": ["دمشق", "حلب", "حمص", "حماة"],
+              "correct_index": 0,
+              "explanation": "دمشق هي عاصمة الجمهورية العربية السورية."
+            },
+            {
+              "id": "syrian_history_s1_q2",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع التاريخي وحدد المدينة السورية المقصودة.",
+              "audio_url": "assets/audio/syrian_history_s1_q2.mp3",
+              "options": ["حلب", "دمشق", "اللاذقية", "طرطوس"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لمدينة حلب التاريخية."
+            },
+            {
+              "id": "syrian_history_s1_q3",
+              "type": "image",
+              "prompt": "ما اسم المعلم التاريخي الظاهر في الصورة؟",
+              "image_url": "assets/images/syrian_history_s1_q3.jpg",
+              "options": ["قلعة حلب", "قلعة الحصن", "قلعة المرقب", "قلعة صلاح الدين"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لقلعة حلب التاريخية."
+            },
+            {
+              "id": "syrian_history_s1_q4",
+              "type": "text",
+              "prompt": "ما اسم النهر الذي يمر بمدينة دمشق؟",
+              "options": ["نهر بردى", "نهر الفرات", "نهر العاصي", "نهر الخابور"],
+              "correct_index": 0,
+              "explanation": "يمر نهر بردى بمدينة دمشق."
+            },
+            {
+              "id": "syrian_history_s1_q5",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم الحضارة القديمة المرتبطة ببلاد الشام.",
+              "audio_url": "assets/audio/syrian_history_s1_q5.mp3",
+              "options": ["الآرامية", "الرومانية", "الإغريقية", "الفارسية"],
+              "correct_index": 0,
+              "explanation": "الحضارة الآرامية من الحضارات التاريخية المهمة في سورية."
+            },
+            {
+              "id": "syrian_history_s1_q6",
+              "type": "text",
+              "prompt": "في أي مدينة سورية يقع الجامع الأموي الكبير؟",
+              "options": ["دمشق", "حلب", "حمص", "حماة"],
+              "correct_index": 0,
+              "explanation": "يقع الجامع الأموي الكبير في مدينة دمشق."
+            },
+            {
+              "id": "syrian_history_s1_q7",
+              "type": "image",
+              "prompt": "ما اسم المدينة الأثرية الظاهرة في الصورة؟",
+              "image_url": "assets/images/syrian_history_s1_q7.jpg",
+              "options": ["تدمر", "أوغاريت", "إيبلا", "بصرى"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لآثار مدينة تدمر."
+            },
+            {
+              "id": "syrian_history_s1_q8",
+              "type": "text",
+              "prompt": "ما اسم المدينة السورية التي اكتشفت فيها أبجدية أوغاريت؟",
+              "options": ["رأس شمرا", "تدمر", "بصرى", "إدلب"],
+              "correct_index": 0,
+              "explanation": "تقع أوغاريت الأثرية في موقع رأس شمرا قرب اللاذقية."
+            },
+            {
+              "id": "syrian_history_s1_q9",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم القائد التاريخي.",
+              "audio_url": "assets/audio/syrian_history_s1_q9.mp3",
+              "options": ["صلاح الدين الأيوبي", "خالد بن الوليد", "طارق بن زياد", "نور الدين زنكي"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لصلاح الدين الأيوبي."
+            },
+            {
+              "id": "syrian_history_s1_q10",
+              "type": "text",
+              "prompt": "في أي عام حصلت سورية على استقلالها عن الانتداب الفرنسي؟",
+              "options": ["1946", "1945", "1948", "1950"],
+              "correct_index": 0,
+              "explanation": "جاء جلاء القوات الفرنسية عن سورية في 17 نيسان 1946."
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "stage_title": "المرحلة 2: عصور وحضارات",
+          "reward_coins": 100,
+          "questions": [
+            {
+              "id": "syrian_history_s2_q1",
+              "type": "text",
+              "prompt": "ما اسم المملكة القديمة التي كان مركزها في موقع تل مرديخ بمحافظة إدلب؟",
+              "options": ["إيبلا", "تدمر", "أوغاريت", "ماري"],
+              "correct_index": 0,
+              "explanation": "تقع مملكة إيبلا القديمة في تل مرديخ بمحافظة إدلب."
+            },
+            {
+              "id": "syrian_history_s2_q2",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم الحضارة التي اشتهرت بمدينة تدمر.",
+              "audio_url": "assets/audio/syrian_history_s2_q2.mp3",
+              "options": ["التدمرية", "الآشورية", "الفينيقية", "الحثية"],
+              "correct_index": 0,
+              "explanation": "اشتهرت تدمر بحضارتها وموقعها التجاري المهم."
+            },
+            {
+              "id": "syrian_history_s2_q3",
+              "type": "image",
+              "prompt": "ما اسم الموقع الأثري الظاهر في الصورة؟",
+              "image_url": "assets/images/syrian_history_s2_q3.jpg",
+              "options": ["إيبلا", "ماري", "أوغاريت", "تدمر"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لآثار مملكة إيبلا."
+            },
+            {
+              "id": "syrian_history_s2_q4",
+              "type": "text",
+              "prompt": "من هو القائد الذي حرر القدس من الصليبيين عام 1187؟",
+              "options": ["صلاح الدين الأيوبي", "نور الدين زنكي", "سيف الدين قطز", "الظاهر بيبرس"],
+              "correct_index": 0,
+              "explanation": "استعاد صلاح الدين الأيوبي القدس بعد معركة حطين."
+            },
+            {
+              "id": "syrian_history_s2_q5",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم المعركة التاريخية.",
+              "audio_url": "assets/audio/syrian_history_s2_q5.mp3",
+              "options": ["معركة حطين", "معركة اليرموك", "معركة عين جالوت", "معركة القادسية"],
+              "correct_index": 0,
+              "explanation": "وقعت معركة حطين عام 1187 بقيادة صلاح الدين الأيوبي."
+            },
+            {
+              "id": "syrian_history_s2_q6",
+              "type": "text",
+              "prompt": "ما اسم المدينة السورية التي تشتهر بقلعة الحصن؟",
+              "options": ["حمص", "دمشق", "حلب", "درعا"],
+              "correct_index": 0,
+              "explanation": "تقع قلعة الحصن في محافظة حمص."
+            },
+            {
+              "id": "syrian_history_s2_q7",
+              "type": "image",
+              "prompt": "ما اسم القلعة التاريخية الظاهرة في الصورة؟",
+              "image_url": "assets/images/syrian_history_s2_q7.jpg",
+              "options": ["قلعة الحصن", "قلعة حلب", "قلعة المرقب", "قلعة صلاح الدين"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لقلعة الحصن الشهيرة."
+            },
+            {
+              "id": "syrian_history_s2_q8",
+              "type": "text",
+              "prompt": "ما اللغة القديمة التي ارتبطت بمدينة أوغاريت واشتهرت بأبجديتها المسمارية؟",
+              "options": ["الأوغاريتية", "اللاتينية", "اليونانية", "الفارسية"],
+              "correct_index": 0,
+              "explanation": "استخدمت أوغاريت لغة خاصة كتبت بأبجدية مسمارية."
+            },
+            {
+              "id": "syrian_history_s2_q9",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم القائد الذي ارتبط بالدولة الزنكية في حلب ودمشق.",
+              "audio_url": "assets/audio/syrian_history_s2_q9.mp3",
+              "options": ["نور الدين زنكي", "صلاح الدين الأيوبي", "الظاهر بيبرس", "سيف الدين قطز"],
+              "correct_index": 0,
+              "explanation": "كان نور الدين زنكي من أبرز حكام الدولة الزنكية."
+            },
+            {
+              "id": "syrian_history_s2_q10",
+              "type": "text",
+              "prompt": "ما اسم المعركة التي انتصر فيها المسلمون على الروم عام 636 ميلادية في بلاد الشام؟",
+              "options": ["اليرموك", "حطين", "بدر", "القادسية"],
+              "correct_index": 0,
+              "explanation": "وقعت معركة اليرموك عام 636 ميلادية."
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "stage_title": "المرحلة 3: أسرار التاريخ السوري",
+          "reward_coins": 150,
+          "questions": [
+            {
+              "id": "syrian_history_s3_q1",
+              "type": "text",
+              "prompt": "ما اسم آخر ملكة مشهورة حكمت مملكة تدمر؟",
+              "options": ["زنوبيا", "كليوباترا", "بلقيس", "سميراميس"],
+              "correct_index": 0,
+              "explanation": "زنوبيا من أشهر ملكات تدمر وقادت مقاومتها للرومان."
+            },
+            {
+              "id": "syrian_history_s3_q2",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع التاريخي وحدد اسم المدينة الأثرية.",
+              "audio_url": "assets/audio/syrian_history_s3_q2.mp3",
+              "options": ["بصرى الشام", "تدمر", "إيبلا", "أوغاريت"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لمدينة بصرى الشام الأثرية."
+            },
+            {
+              "id": "syrian_history_s3_q3",
+              "type": "image",
+              "prompt": "ما اسم المسرح الروماني الظاهر في الصورة؟",
+              "image_url": "assets/images/syrian_history_s3_q3.jpg",
+              "options": ["مسرح بصرى", "مسرح تدمر", "مسرح أفاميا", "مسرح عمريت"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة للمسرح الروماني الشهير في بصرى."
+            },
+            {
+              "id": "syrian_history_s3_q4",
+              "type": "text",
+              "prompt": "ما اسم المدينة السورية التي كانت عاصمة الدولة المملوكية في بلاد الشام لفترة تاريخية؟",
+              "options": ["دمشق", "اللاذقية", "طرطوس", "إدلب"],
+              "correct_index": 0,
+              "explanation": "كانت دمشق مركزاً إدارياً وسياسياً مهماً في العصر المملوكي."
+            },
+            {
+              "id": "syrian_history_s3_q5",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم الشخصية التاريخية.",
+              "audio_url": "assets/audio/syrian_history_s3_q5.mp3",
+              "options": ["يوسف العظمة", "إبراهيم هنانو", "سلطان باشا الأطرش", "فارس الخوري"],
+              "correct_index": 0,
+              "explanation": "يوسف العظمة وزير الحربية الذي استشهد في معركة ميسلون."
+            },
+            {
+              "id": "syrian_history_s3_q6",
+              "type": "text",
+              "prompt": "في أي عام وقعت معركة ميسلون؟",
+              "options": ["1920", "1918", "1925", "1936"],
+              "correct_index": 0,
+              "explanation": "وقعت معركة ميسلون في 24 تموز 1920."
+            },
+            {
+              "id": "syrian_history_s3_q7",
+              "type": "image",
+              "prompt": "ما اسم المعلم التاريخي الظاهر في الصورة بمدينة دمشق؟",
+              "image_url": "assets/images/syrian_history_s3_q7.jpg",
+              "options": ["قلعة دمشق", "قصر العظم", "الجامع الأموي", "باب شرقي"],
+              "correct_index": 0,
+              "explanation": "الصورة مخصصة لقلعة دمشق التاريخية."
+            },
+            {
+              "id": "syrian_history_s3_q8",
+              "type": "text",
+              "prompt": "من هو القائد السوري الذي قاد الثورة السورية الكبرى عام 1925؟",
+              "options": ["سلطان باشا الأطرش", "يوسف العظمة", "إبراهيم هنانو", "صالح العلي"],
+              "correct_index": 0,
+              "explanation": "قاد سلطان باشا الأطرش الثورة السورية الكبرى."
+            },
+            {
+              "id": "syrian_history_s3_q9",
+              "type": "audio",
+              "prompt": "استمع إلى المقطع وحدد اسم الموقع الأثري السوري.",
+              "audio_url": "assets/audio/syrian_history_s3_q9.mp3",
+              "options": ["أفاميا", "إيبلا", "ماري", "أوغاريت"],
+              "correct_index": 0,
+              "explanation": "المقطع مخصص لمدينة أفاميا الأثرية في محافظة حماة."
+            },
+            {
+              "id": "syrian_history_s3_q10",
+              "type": "text",
+              "prompt": "في أي عام دخلت القوات العربية دمشق بعد انسحاب العثمانيين خلال الحرب العالمية الأولى؟",
+              "options": ["1918", "1916", "1920", "1922"],
+              "correct_index": 0,
+              "explanation": "دخلت القوات العربية دمشق عام 1918."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
