@@ -47,21 +47,9 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
         }
       });
     });
-
-    _prepareAudioForCurrentQuestion();
   }
 
   QuizQuestion get _question => widget.stage.questions[_currentIndex];
-
-  Future<void> _prepareAudioForCurrentQuestion() async {
-    await _audioPlayer.stop();
-    if (!mounted) return;
-    setState(() {
-      _isPlayingAudio = false;
-      _isLoadingAudio = false;
-      _audioError = null;
-    });
-  }
 
   Future<void> _toggleAudio() async {
     final sourcePath = _question.audioUrl;
@@ -96,7 +84,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
       setState(() {
         _isLoadingAudio = false;
         _isPlayingAudio = false;
-        _audioError = 'تعذر تشغيل المقطع الصوتي. تأكد من صحة الرابط أو الملف.';
+        _audioError = 'تعذر تشغيل المقطع الصوتي (تأكد من وجود الملف أو الرابط).';
       });
     }
   }
@@ -120,10 +108,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
     await _audioPlayer.stop();
     if (_hearts <= 0) {
       if (!mounted) return;
-      Navigator.pop(context, {
-        'coins': _coins,
-        'hearts': _hearts,
-      });
+      Navigator.pop(context, {'coins': _coins, 'hearts': _hearts});
       return;
     }
 
@@ -135,14 +120,44 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
         _audioError = null;
       });
     } else {
-      final totalCoins = _coins + widget.stage.rewardCoins;
       if (!mounted) return;
       Navigator.pop(context, {
-        'coins': totalCoins,
+        'coins': _coins + widget.stage.rewardCoins,
         'hearts': _hearts,
         'completed_stage': widget.stage.stageNumber,
       });
     }
+  }
+
+  Widget _buildImageBox(String imagePath) {
+    final isNet =
+        imagePath.startsWith('http://') || imagePath.startsWith('https://');
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      height: 170,
+      width: double.infinity,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3F6F4),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFB7DEC9)),
+      ),
+      child: isNet
+          ? Image.network(
+              imagePath,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const Center(
+                child: Text('الصورة غير متوفرة حالياً'),
+              ),
+            )
+          : Image.asset(
+              imagePath,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const Center(
+                child: Text('ارفع ملف الصورة في مجلد assets/images/'),
+              ),
+            ),
+    );
   }
 
   @override
@@ -158,6 +173,8 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
     final progress = total == 0 ? 0.0 : (_currentIndex + 1) / total;
     final isAudioQuestion =
         q.type.toLowerCase().contains('audio') || q.audioUrl != null;
+    final isImageQuestion =
+        q.type.toLowerCase().contains('image') || q.imageUrl != null;
 
     return Directionality(
       textDirection: TextDirection.rtl,
@@ -212,12 +229,13 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                   value: progress,
                   minHeight: 8,
                   backgroundColor: Colors.grey.shade300,
-                  valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF1E6B4B)),
+                  valueColor:
+                      const AlwaysStoppedAnimation<Color>(Color(0xFF1E6B4B)),
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 14),
               Container(
-                padding: const EdgeInsets.all(18),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
@@ -229,19 +247,23 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                     Text(
                       q.prompt,
                       style: const TextStyle(
-                        fontSize: 18,
+                        fontSize: 17,
                         fontWeight: FontWeight.bold,
                         height: 1.4,
                       ),
                     ),
+                    if (isImageQuestion && q.imageUrl != null)
+                      _buildImageBox(q.imageUrl!),
                     if (isAudioQuestion) ...[
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 12),
                       Container(
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF2F9F5),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFF1E6B4B).withOpacity(0.3)),
+                          border: Border.all(
+                            color: const Color(0xFF1E6B4B).withOpacity(0.3),
+                          ),
                         ),
                         child: Column(
                           children: [
@@ -269,9 +291,9 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                                         ),
                                   label: Text(
                                     _isLoadingAudio
-                                        ? 'جاري التحميل...'
+                                        ? 'تحميل...'
                                         : _isPlayingAudio
-                                            ? 'إيقاف مؤقت'
+                                            ? 'إيقاف'
                                             : 'استمع للمقطع',
                                   ),
                                 ),
@@ -279,21 +301,20 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                                 Expanded(
                                   child: Text(
                                     _isPlayingAudio
-                                        ? 'المقطع قيد التشغيل الآن...'
-                                        : 'اضغط للاستماع إلى المقطع الصوتي',
+                                        ? 'المقطع قيد التشغيل...'
+                                        : 'اضغط لتشغيل المقطع الصوتي',
                                     style: const TextStyle(fontSize: 13),
                                   ),
                                 ),
                               ],
                             ),
                             if (_audioError != null) ...[
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 6),
                               Text(
                                 _audioError!,
                                 style: const TextStyle(
                                   color: Colors.redAccent,
                                   fontSize: 12,
-                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -304,7 +325,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               Expanded(
                 child: ListView.builder(
                   itemCount: q.options.length,
@@ -323,8 +344,6 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                         borderColor = Colors.redAccent;
                         bgColor = const Color(0xFFFDECEC);
                       }
-                    } else if (isSelected) {
-                      borderColor = const Color(0xFF1E6B4B);
                     }
 
                     return Container(
@@ -333,7 +352,10 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                         borderRadius: BorderRadius.circular(14),
                         onTap: _answered ? null : () => _selectOption(idx),
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 13,
+                          ),
                           decoration: BoxDecoration(
                             color: bgColor,
                             borderRadius: BorderRadius.circular(14),
@@ -343,7 +365,8 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                             children: [
                               CircleAvatar(
                                 radius: 14,
-                                backgroundColor: const Color(0xFF1E6B4B).withOpacity(0.12),
+                                backgroundColor:
+                                    const Color(0xFF1E6B4B).withOpacity(0.12),
                                 child: Text(
                                   '${idx + 1}',
                                   style: const TextStyle(
@@ -381,11 +404,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                     padding: const EdgeInsets.only(bottom: 10),
                     child: Text(
                       q.explanation!,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: Color(0xFF3A4A42),
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: const TextStyle(fontSize: 13, color: Colors.black87),
                     ),
                   ),
                 ElevatedButton(
