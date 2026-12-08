@@ -16,7 +16,7 @@ class SyriaQuizApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'مسابقات سوريا',
+      title: 'تحدي الشام والثقافة',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF1E6B4B),
@@ -40,7 +40,9 @@ class RootFlowScreen extends StatefulWidget {
 
 class _RootFlowScreenState extends State<RootFlowScreen> {
   List<QuizCategory> _categories = [];
-  String _playerName = 'لاعب';
+  String _playerName = 'ضيف';
+  String? _playerEmail;
+  bool _isGuest = true;
   bool _loggedIn = false;
   int _coins = 500;
   int _hearts = 3;
@@ -99,13 +101,35 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
     }
   }
 
+  Color _accentForCategory(String id) {
+    switch (id) {
+      case 'syrian_series':
+        return const Color(0xFFD97706);
+      case 'religious':
+        return const Color(0xFF1E6B4B);
+      case 'sports':
+        return const Color(0xFF1D4ED8);
+      case 'syrian_history':
+        return const Color(0xFF9A3412);
+      default:
+        return const Color(0xFF1E6B4B);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!_loggedIn) {
       return LoginScreen(
         initialName: _playerName,
-        onNameSaved: (name) => setState(() => _playerName = name),
-        onContinue: () => setState(() => _loggedIn = true),
+        initialEmail: _playerEmail,
+        onLoginSuccess: ({required name, email, required isGuest}) {
+          setState(() {
+            _playerName = name;
+            _playerEmail = email;
+            _isGuest = isGuest;
+            _loggedIn = true;
+          });
+        },
       );
     }
 
@@ -116,21 +140,31 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
         appBar: AppBar(
           backgroundColor: const Color(0xFF1E6B4B),
           foregroundColor: Colors.white,
-          title: Text(
-            'أهلاً $_playerName',
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          elevation: 0,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'أهلاً $_playerName',
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              Text(
+                _isGuest ? 'حساب ضيف' : (_playerEmail ?? 'حساب بريد'),
+                style: const TextStyle(fontSize: 11, color: Color(0xFFDDF3E8)),
+              ),
+            ],
           ),
           actions: [
             IconButton(
-              tooltip: 'تغيير الاسم',
-              icon: const Icon(Icons.person),
+              tooltip: 'تغيير الحساب',
+              icon: const Icon(Icons.switch_account_rounded),
               onPressed: () => setState(() => _loggedIn = false),
             ),
             Container(
               margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.15),
+                color: Colors.white.withOpacity(0.16),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Row(
@@ -139,7 +173,7 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
                   const SizedBox(width: 4),
                   Text('$_hearts', style: const TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(width: 10),
-                  const Icon(Icons.monetization_on, color: Color(0xFFE7A922), size: 18),
+                  const Icon(Icons.monetization_on, color: Color(0xFFFFD166), size: 18),
                   const SizedBox(width: 4),
                   Text('$_coins', style: const TextStyle(fontWeight: FontWeight.bold)),
                 ],
@@ -160,7 +194,7 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                           decoration: BoxDecoration(
                             color: const Color(0xFFFFF3D6),
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(14),
                             border: Border.all(color: const Color(0xFFE7A922)),
                           ),
                           child: Row(
@@ -189,13 +223,14 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
                             crossAxisCount: 2,
                             mainAxisSpacing: 14,
                             crossAxisSpacing: 14,
-                            childAspectRatio: 0.95,
+                            childAspectRatio: 0.92,
                           ),
                           itemCount: _categories.length,
                           itemBuilder: (context, index) {
                             final cat = _categories[index];
+                            final accent = _accentForCategory(cat.categoryId);
                             return InkWell(
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(20),
                               onTap: () {
                                 Navigator.push(
                                   context,
@@ -231,23 +266,29 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
                                 padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
-                                  borderRadius: BorderRadius.circular(18),
+                                  borderRadius: BorderRadius.circular(20),
                                   border: Border.all(
-                                    color: const Color(0xFFB7DEC9),
+                                    color: accent.withOpacity(0.28),
                                     width: 1.5,
                                   ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.04),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
                                 ),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     CircleAvatar(
                                       radius: 30,
-                                      backgroundColor:
-                                          const Color(0xFF1E6B4B).withOpacity(0.12),
+                                      backgroundColor: accent.withOpacity(0.12),
                                       child: Icon(
                                         _iconForCategory(cat.categoryId),
                                         size: 32,
-                                        color: const Color(0xFF1E6B4B),
+                                        color: accent,
                                       ),
                                     ),
                                     const SizedBox(height: 12),
