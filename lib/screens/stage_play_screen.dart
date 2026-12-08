@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import '../models/quiz_models.dart';
@@ -22,6 +23,7 @@ class StagePlayScreen extends StatefulWidget {
 
 class _StagePlayScreenState extends State<StagePlayScreen> {
   final AudioPlayer _audioPlayer = AudioPlayer();
+  Timer? _flashTimer;
 
   int _currentIndex = 0;
   late int _hearts;
@@ -31,6 +33,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
   bool _isPlayingAudio = false;
   bool _isLoadingAudio = false;
   String? _audioError;
+  bool _flashVisible = true;
 
   @override
   void initState() {
@@ -47,9 +50,26 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
         }
       });
     });
+
+    _setupFlashForCurrentQuestion();
   }
 
   QuizQuestion get _question => widget.stage.questions[_currentIndex];
+
+  bool get _isFlashQuestion => _question.type.toLowerCase() == 'flash_image';
+
+  void _setupFlashForCurrentQuestion() {
+    _flashTimer?.cancel();
+    if (_isFlashQuestion) {
+      setState(() => _flashVisible = true);
+      _flashTimer = Timer(const Duration(seconds: 3), () {
+        if (!mounted) return;
+        setState(() => _flashVisible = false);
+      });
+    } else {
+      setState(() => _flashVisible = true);
+    }
+  }
 
   List<String> get _normalizedOptions {
     return _question.options.map((opt) => opt.toString()).toList();
@@ -60,6 +80,12 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
       return _question.prompt;
     }
     return 'اختر الإجابة الصحيحة';
+  }
+
+  String cleanedAssetOrPath(String sourcePath) {
+    return sourcePath.startsWith('assets/')
+        ? sourcePath.replaceFirst('assets/', '')
+        : sourcePath;
   }
 
   Future<void> _toggleAudio() async {
@@ -85,25 +111,16 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
       if (sourcePath.startsWith('http://') || sourcePath.startsWith('https://')) {
         await _audioPlayer.play(UrlSource(sourcePath));
       } else {
-        final cleanedAsset = sourcePath.startsWith('assets/')
-            ? sourcePath.replaceFirst('assets/', '')
-            : sourcePath;
-        await _audioPlayer.play(AssetSource(cleanedAsset));
+        await _audioPlayer.play(AssetSource(cleanedAssetOrPath(sourcePath)));
       }
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _isLoadingAudio = false;
         _isPlayingAudio = false;
-        _audioError = 'تعذر تشغيل المقطع الصوتي: $cleanedAssetOrPath(sourcePath)';
+        _audioError = 'تعذر تشغيل المقطع الصوتي: ${cleanedAssetOrPath(sourcePath)}';
       });
     }
-  }
-
-  String cleanedAssetOrPath(String sourcePath) {
-    return sourcePath.startsWith('assets/')
-        ? sourcePath.replaceFirst('assets/', '')
-        : sourcePath;
   }
 
   void _selectOption(int index) {
@@ -113,6 +130,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
     setState(() {
       _selectedOption = index;
       _answered = true;
+      _flashVisible = true;
       if (isCorrect) {
         _coins += 10;
       } else {
@@ -136,6 +154,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
         _answered = false;
         _audioError = null;
       });
+      _setupFlashForCurrentQuestion();
     } else {
       if (!mounted) return;
       Navigator.pop(context, {
@@ -147,6 +166,34 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
   }
 
   Widget _buildImageBox(String imagePath) {
+    if (_isFlashQuestion && !_flashVisible && !_answered) {
+      return Container(
+        margin: const EdgeInsets.only(top: 12),
+        height: 175,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: const Color(0xFFF3F7F5),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: const Color(0xFF1E6B4B).withOpacity(0.25)),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'انتهت اللمحة الخاطفة! أجب من ذاكرتك',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _setupFlashForCurrentQuestion,
+              icon: const Icon(Icons.visibility, size: 16),
+              label: const Text('إعادة اللمحة (3 ثوانٍ)'),
+            ),
+          ],
+        ),
+      );
+    }
+
     final isNet =
         imagePath.startsWith('http://') || imagePath.startsWith('https://');
     return Container(
@@ -179,6 +226,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
 
   @override
   void dispose() {
+    _flashTimer?.cancel();
     _audioPlayer.dispose();
     super.dispose();
   }
