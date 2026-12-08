@@ -5,6 +5,7 @@ class QuizQuestion {
   final List<String> options;
   final int correctIndex;
   final String? audioUrl;
+  final String? imageUrl;
   final String? explanation;
 
   QuizQuestion({
@@ -14,6 +15,7 @@ class QuizQuestion {
     required this.options,
     required this.correctIndex,
     this.audioUrl,
+    this.imageUrl,
     this.explanation,
   });
 
@@ -22,8 +24,10 @@ class QuizQuestion {
         .map((e) => e.toString())
         .toList();
 
-    final parsedAudio = (json['audio_url'] ?? json['audioUrl'] ?? json['audio'])
-        ?.toString();
+    final parsedAudio =
+        (json['audio_url'] ?? json['audioUrl'] ?? json['audio'])?.toString();
+    final parsedImage =
+        (json['image_url'] ?? json['imageUrl'] ?? json['image'])?.toString();
 
     return QuizQuestion(
       id: (json['id'] ?? '').toString(),
@@ -35,6 +39,9 @@ class QuizQuestion {
           0,
       audioUrl: (parsedAudio != null && parsedAudio.trim().isNotEmpty)
           ? parsedAudio.trim()
+          : null,
+      imageUrl: (parsedImage != null && parsedImage.trim().isNotEmpty)
+          ? parsedImage.trim()
           : null,
       explanation: json['explanation']?.toString(),
     );
@@ -98,5 +105,22 @@ class QuizCategory {
               .toString(),
       stages: rawStages,
     );
+  }
+}
+
+class QuizDataBundle {
+  final List<QuizCategory> categories;
+
+  QuizDataBundle({required this.categories});
+
+  factory QuizDataBundle.fromJson(Map<String, dynamic> json) {
+    if (json['categories'] is List) {
+      final cats = (json['categories'] as List<dynamic>)
+          .where((e) => e is Map)
+          .map((e) => QuizCategory.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+      return QuizDataBundle(categories: cats);
+    }
+    return QuizDataBundle(categories: [QuizCategory.fromJson(json)]);
   }
 }
