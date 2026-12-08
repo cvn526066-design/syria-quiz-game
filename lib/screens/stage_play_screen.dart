@@ -55,7 +55,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
     final sourcePath = _question.audioUrl;
     if (sourcePath == null || sourcePath.isEmpty) {
       setState(() {
-        _audioError = 'لا يوجد ملف أو رابط صوتي مرفق بهذا السؤال حالياً';
+        _audioError = 'لا يوجد مقطع صوتي مرفق بهذا السؤال حالياً';
       });
       return;
     }
@@ -84,7 +84,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
       setState(() {
         _isLoadingAudio = false;
         _isPlayingAudio = false;
-        _audioError = 'تعذر تشغيل المقطع الصوتي (تأكد من وجود الملف أو الرابط).';
+        _audioError = 'المقطع الصوتي غير مرفوع بعد داخل assets/audio/';
       });
     }
   }
@@ -134,13 +134,13 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
         imagePath.startsWith('http://') || imagePath.startsWith('https://');
     return Container(
       margin: const EdgeInsets.only(top: 12),
-      height: 170,
+      height: 175,
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F6F4),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFB7DEC9)),
+        color: const Color(0xFFF3F7F5),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFF1E6B4B).withOpacity(0.25)),
       ),
       child: isNet
           ? Image.network(
@@ -154,7 +154,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
               imagePath,
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const Center(
-                child: Text('ارفع ملف الصورة في مجلد assets/images/'),
+                child: Text('الصورة غير مرفوعة بعد في assets/images/'),
               ),
             ),
     );
@@ -183,20 +183,26 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
         appBar: AppBar(
           backgroundColor: const Color(0xFF1E6B4B),
           foregroundColor: Colors.white,
+          elevation: 0,
           title: Text(
             widget.stage.stageTitle,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           actions: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.16),
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Row(
                 children: [
                   const Icon(Icons.favorite, color: Colors.redAccent, size: 18),
                   const SizedBox(width: 4),
                   Text('$_hearts', style: const TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(width: 10),
-                  const Icon(Icons.monetization_on, color: Color(0xFFE7A922), size: 18),
+                  const Icon(Icons.monetization_on, color: Color(0xFFFFD166), size: 18),
                   const SizedBox(width: 4),
                   Text('$_coins', style: const TextStyle(fontWeight: FontWeight.bold)),
                 ],
@@ -212,19 +218,33 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'السؤال ${_currentIndex + 1} من $total',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1E6B4B).withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      widget.categoryTitle,
+                      style: const TextStyle(
+                        color: Color(0xFF1E6B4B),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    ),
                   ),
                   Text(
-                    widget.categoryTitle,
-                    style: const TextStyle(color: Color(0xFF1E6B4B)),
+                    'السؤال ${_currentIndex + 1} من $total',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
               ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(10),
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 8,
@@ -238,8 +258,18 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFB7DEC9), width: 1.5),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: const Color(0xFF1E6B4B).withOpacity(0.22),
+                    width: 1.5,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.04),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -249,7 +279,8 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
-                        height: 1.4,
+                        color: Color(0xFF1A2E25),
+                        height: 1.45,
                       ),
                     ),
                     if (isImageQuestion && q.imageUrl != null)
@@ -260,9 +291,9 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF2F9F5),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: const Color(0xFF1E6B4B).withOpacity(0.3),
+                            color: const Color(0xFF1E6B4B).withOpacity(0.25),
                           ),
                         ),
                         child: Column(
@@ -273,6 +304,9 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xFF1E6B4B),
                                     foregroundColor: Colors.white,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
                                   ),
                                   onPressed: _isLoadingAudio ? null : _toggleAudio,
                                   icon: _isLoadingAudio
@@ -333,44 +367,59 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                     final isSelected = _selectedOption == idx;
                     final isCorrect = idx == q.correctIndex;
 
-                    Color borderColor = Colors.grey.shade300;
+                    Color borderColor = const Color(0xFFE2E8E4);
                     Color bgColor = Colors.white;
+                    Color badgeBg = const Color(0xFF1E6B4B).withOpacity(0.12);
+                    Color badgeFg = const Color(0xFF1E6B4B);
 
                     if (_answered) {
                       if (isCorrect) {
                         borderColor = Colors.green;
                         bgColor = const Color(0xFFE8F7EE);
+                        badgeBg = Colors.green;
+                        badgeFg = Colors.white;
                       } else if (isSelected) {
                         borderColor = Colors.redAccent;
                         bgColor = const Color(0xFFFDECEC);
+                        badgeBg = Colors.redAccent;
+                        badgeFg = Colors.white;
                       }
                     }
 
                     return Container(
                       margin: const EdgeInsets.only(bottom: 10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.03),
+                            blurRadius: 8,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
                       child: InkWell(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(16),
                         onTap: _answered ? null : () => _selectOption(idx),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
+                            horizontal: 14,
                             vertical: 13,
                           ),
                           decoration: BoxDecoration(
                             color: bgColor,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: borderColor, width: 1.5),
                           ),
                           child: Row(
                             children: [
                               CircleAvatar(
-                                radius: 14,
-                                backgroundColor:
-                                    const Color(0xFF1E6B4B).withOpacity(0.12),
+                                radius: 15,
+                                backgroundColor: badgeBg,
                                 child: Text(
                                   '${idx + 1}',
-                                  style: const TextStyle(
-                                    color: Color(0xFF1E6B4B),
+                                  style: TextStyle(
+                                    color: badgeFg,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 13,
                                   ),
@@ -383,6 +432,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                                   style: const TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
+                                    color: Color(0xFF1A2E25),
                                   ),
                                 ),
                               ),
@@ -400,8 +450,16 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
               ),
               if (_answered) ...[
                 if (q.explanation != null && q.explanation!.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: const Color(0xFF1E6B4B).withOpacity(0.2),
+                      ),
+                    ),
                     child: Text(
                       q.explanation!,
                       style: const TextStyle(fontSize: 13, color: Colors.black87),
@@ -413,7 +471,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                   onPressed: _nextQuestion,
