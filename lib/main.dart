@@ -80,9 +80,7 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
       setState(() {
         _categories = merged;
         for (var i = 0; i < _categories.length; i++) {
-          final key = _categories[i].categoryId.isNotEmpty
-              ? '${_categories[i].categoryId}_$i'
-              : 'cat_$i';
+          final key = _categoryKey(_categories[i], i);
           _unlockedByCategory.putIfAbsent(key, () => 1);
         }
         _loading = false;
@@ -96,18 +94,107 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
     return cat.categoryId.isNotEmpty ? '${cat.categoryId}_$index' : 'cat_$index';
   }
 
+  void _showMsg(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  void _buyOneHeart() {
+    if (_hearts >= 3) {
+      _showMsg('قلوبك مكتملة بالفعل (3/3)');
+      return;
+    }
+    if (_coins < 100) {
+      _showMsg('تحتاج 100 كوينز لشراء قلب واحد');
+      return;
+    }
+    setState(() {
+      _coins -= 100;
+      _hearts += 1;
+    });
+    _showMsg('تمت إضافة قلب (+1)');
+  }
+
   void _refillHearts() {
     if (_hearts >= 3) return;
     if (_coins < 200) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تحتاج 200 كوينز لتعبئة القلوب')),
-      );
+      _showMsg('تحتاج 200 كوينز لتعبئة القلوب');
       return;
     }
     setState(() {
       _coins -= 200;
       _hearts = 3;
     });
+    _showMsg('تمت تعبئة جميع القلوب (3/3)');
+  }
+
+  void _claimBonusCoins() {
+    setState(() => _coins += 150);
+    _showMsg('حصلت على +150 كوينز مكافأة');
+  }
+
+  void _openCoinsStore() {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (ctx) {
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'متجر القلوب والكوينز',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 12),
+                ListTile(
+                  leading: const Icon(Icons.favorite, color: Colors.redAccent),
+                  title: const Text('شراء قلب إضافي (+1)'),
+                  subtitle: Text('الرصيد الحالي: $_hearts/3 قلوب'),
+                  trailing: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      _buyOneHeart();
+                    },
+                    child: const Text('100 كوينز'),
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.favorite_border, color: Color(0xFF1E6B4B)),
+                  title: const Text('تعبئة كاملة للقلوب (3/3)'),
+                  subtitle: const Text('استعادة جميع القلوب دفعة واحدة'),
+                  trailing: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      _refillHearts();
+                    },
+                    child: const Text('200 كوينز'),
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.monetization_on, color: Color(0xFFE7A922)),
+                  title: const Text('مكافأة كوينز سريعة'),
+                  subtitle: Text('كوينزك الحالية: $_coins'),
+                  trailing: ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      _claimBonusCoins();
+                    },
+                    child: const Text('+150'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   IconData _iconForCategory(String id) {
@@ -180,27 +267,36 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
           ),
           actions: [
             IconButton(
+              tooltip: 'المتجر',
+              icon: const Icon(Icons.storefront_rounded),
+              onPressed: _openCoinsStore,
+            ),
+            IconButton(
               tooltip: 'تغيير الحساب',
               icon: const Icon(Icons.switch_account_rounded),
               onPressed: () => setState(() => _loggedIn = false),
             ),
-            Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.16),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.favorite, color: Colors.redAccent, size: 18),
-                  const SizedBox(width: 4),
-                  Text('$_hearts', style: const TextStyle(fontWeight: FontWeight.bold)),
-                  const SizedBox(width: 10),
-                  const Icon(Icons.monetization_on, color: Color(0xFFFFD166), size: 18),
-                  const SizedBox(width: 4),
-                  Text('$_coins', style: const TextStyle(fontWeight: FontWeight.bold)),
-                ],
+            InkWell(
+              onTap: _openCoinsStore,
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.16),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.favorite, color: Colors.redAccent, size: 18),
+                    const SizedBox(width: 4),
+                    Text('$_hearts', style: const TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(width: 10),
+                    const Icon(Icons.monetization_on, color: Color(0xFFFFD166), size: 18),
+                    const SizedBox(width: 4),
+                    Text('$_coins', style: const TextStyle(fontWeight: FontWeight.bold)),
+                  ],
+                ),
               ),
             ),
           ],
