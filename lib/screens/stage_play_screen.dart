@@ -51,9 +51,20 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
 
   QuizQuestion get _question => widget.stage.questions[_currentIndex];
 
+  List<String> get _normalizedOptions {
+    return _question.options.map((opt) => opt.toString()).toList();
+  }
+
+  String get _displayPrompt {
+    if (_question.prompt.trim().isNotEmpty) {
+      return _question.prompt;
+    }
+    return 'اختر الإجابة الصحيحة';
+  }
+
   Future<void> _toggleAudio() async {
     final sourcePath = _question.audioUrl;
-    if (sourcePath == null || sourcePath.isEmpty) {
+    if (sourcePath == null || sourcePath.trim().isEmpty) {
       setState(() {
         _audioError = 'لا يوجد مقطع صوتي مرفق بهذا السؤال حالياً';
       });
@@ -84,9 +95,15 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
       setState(() {
         _isLoadingAudio = false;
         _isPlayingAudio = false;
-        _audioError = 'المقطع الصوتي غير مرفوع بعد داخل assets/audio/';
+        _audioError = 'تعذر تشغيل المقطع الصوتي: $cleanedAssetOrPath(sourcePath)';
       });
     }
+  }
+
+  String cleanedAssetOrPath(String sourcePath) {
+    return sourcePath.startsWith('assets/')
+        ? sourcePath.replaceFirst('assets/', '')
+        : sourcePath;
   }
 
   void _selectOption(int index) {
@@ -154,7 +171,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
               imagePath,
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const Center(
-                child: Text('الصورة غير مرفوعة بعد في assets/images/'),
+                child: Text('الصورة غير موجودة في المسار المحدد'),
               ),
             ),
     );
@@ -169,12 +186,15 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
   @override
   Widget build(BuildContext context) {
     final q = _question;
+    final options = _normalizedOptions;
     final total = widget.stage.questions.length;
     final progress = total == 0 ? 0.0 : (_currentIndex + 1) / total;
     final isAudioQuestion =
-        q.type.toLowerCase().contains('audio') || q.audioUrl != null;
+        q.type.toLowerCase().contains('audio') ||
+            (q.audioUrl != null && q.audioUrl!.isNotEmpty);
     final isImageQuestion =
-        q.type.toLowerCase().contains('image') || q.imageUrl != null;
+        q.type.toLowerCase().contains('image') ||
+            (q.imageUrl != null && q.imageUrl!.isNotEmpty);
 
     return Directionality(
       textDirection: TextDirection.rtl,
@@ -275,7 +295,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      q.prompt,
+                      _displayPrompt,
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
@@ -283,7 +303,9 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                         height: 1.45,
                       ),
                     ),
-                    if (isImageQuestion && q.imageUrl != null)
+                    if (isImageQuestion &&
+                        q.imageUrl != null &&
+                        q.imageUrl!.isNotEmpty)
                       _buildImageBox(q.imageUrl!),
                     if (isAudioQuestion) ...[
                       const SizedBox(height: 12),
@@ -362,7 +384,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
               const SizedBox(height: 14),
               Expanded(
                 child: ListView.builder(
-                  itemCount: q.options.length,
+                  itemCount: options.length,
                   itemBuilder: (context, idx) {
                     final isSelected = _selectedOption == idx;
                     final isCorrect = idx == q.correctIndex;
@@ -428,7 +450,7 @@ class _StagePlayScreenState extends State<StagePlayScreen> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  q.options[idx],
+                                  options[idx],
                                   style: const TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
