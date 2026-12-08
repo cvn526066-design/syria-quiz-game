@@ -55,21 +55,45 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
     _loadQuizzes();
   }
 
+  Future<List<QuizCategory>> _loadBundleAsset(String path) async {
+    try {
+      final raw = await rootBundle.loadString(path);
+      final decoded = jsonDecode(raw);
+      if (decoded is Map<String, dynamic>) {
+        return QuizDataBundle.fromJson(decoded).categories;
+      }
+      if (decoded is List) {
+        return QuizDataBundle.fromJson({'categories': decoded}).categories;
+      }
+    } catch (_) {}
+    return [];
+  }
+
   Future<void> _loadQuizzes() async {
     try {
-      final raw = await rootBundle.loadString('assets/data/all_quizzes.json');
-      final decoded = jsonDecode(raw) as Map<String, dynamic>;
-      final bundle = QuizDataBundle.fromJson(decoded);
+      final baseCats = await _loadBundleAsset('assets/data/all_quizzes.json');
+      final fathalCats =
+          await _loadBundleAsset('assets/data/converted_challenges.json');
+
+      final merged = <QuizCategory>[...baseCats, ...fathalCats];
+
       setState(() {
-        _categories = bundle.categories;
-        for (final c in _categories) {
-          _unlockedByCategory.putIfAbsent(c.categoryId, () => 1);
+        _categories = merged;
+        for (var i = 0; i < _categories.length; i++) {
+          final key = _categories[i].categoryId.isNotEmpty
+              ? '${_categories[i].categoryId}_$i'
+              : 'cat_$i';
+          _unlockedByCategory.putIfAbsent(key, () => 1);
         }
         _loading = false;
       });
     } catch (e) {
       setState(() => _loading = false);
     }
+  }
+
+  String _categoryKey(QuizCategory cat, int index) {
+    return cat.categoryId.isNotEmpty ? '${cat.categoryId}_$index' : 'cat_$index';
   }
 
   void _refillHearts() {
@@ -229,6 +253,7 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
                           itemBuilder: (context, index) {
                             final cat = _categories[index];
                             final accent = _accentForCategory(cat.categoryId);
+                            final catKey = _categoryKey(cat, index);
                             return InkWell(
                               borderRadius: BorderRadius.circular(20),
                               onTap: () {
@@ -240,7 +265,7 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
                                       hearts: _hearts,
                                       coins: _coins,
                                       unlockedStage:
-                                          _unlockedByCategory[cat.categoryId] ?? 1,
+                                          _unlockedByCategory[catKey] ?? 1,
                                       onStageFinished: (result) {
                                         setState(() {
                                           _coins = (result['coins'] as int?) ?? _coins;
@@ -249,12 +274,11 @@ class _RootFlowScreenState extends State<RootFlowScreen> {
                                           final done =
                                               result['completed_stage'] as int?;
                                           final currentUnlocked =
-                                              _unlockedByCategory[cat.categoryId] ?? 1;
+                                              _unlockedByCategory[catKey] ?? 1;
                                           if (done != null &&
                                               done >= currentUnlocked &&
                                               done < cat.stages.length) {
-                                            _unlockedByCategory[cat.categoryId] =
-                                                done + 1;
+                                            _unlockedByCategory[catKey] = done + 1;
                                           }
                                         });
                                       },
